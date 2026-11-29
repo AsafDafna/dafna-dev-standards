@@ -1234,7 +1234,7 @@ class Store(unittest.TestCase):
         self.assertEqual(list(store), [key], screen)
         self.assertEqual([task['id'] for task in store[key]['tasks']], [1], screen)
         self.assertIn('endedMs', store[key], screen)
-        self.assertTrue(body.startswith('1 item left by an earlier session Take Dismiss'), body)
+        self.assertTrue(body.startswith(f'1 item left by an earlier session Action · {INSTRUMENTS} · just now Take Dismiss'), body)
         self.assertIn(NEW_FIELD, body, body)
 
     def test_a_session_v01_saved_comes_back_with_its_open_items_and_keeps_its_unsent_answer(self):

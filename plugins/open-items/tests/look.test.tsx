@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'claude-code/testing'
 
-import { actionsOf, entriesOf, itemButtonsOf, rowsFor, safeLinksOf } from '../hooks/pane'
+import { actionsOf, entriesOf, itemButtonsOf, offerLinesOf, rowsFor, safeLinksOf } from '../hooks/pane'
 import type { PaneView } from '../hooks/pane'
 import type { Message, Task } from '../types'
 
@@ -363,5 +363,15 @@ describe('the list screen helpers', () => {
 
     // The head, a label, a row, the field, the notice on two rows, Edit and Send anyway, and the foot.
     expect(rowsFor(held, 76, 99)).toBe(8)
+  })
+
+  test('an offer takes one row for each item it names, a long title cut to fit, and one row for the rest', () => {
+    const left = { id: 1, kind: 'action', title: `Rotate ${'the deploy key '.repeat(9)}`, leftMs: NOW - 60_000 } as const
+    const counted: PaneView = { ...LIST, offered: 7 }
+    const named: PaneView = { ...counted, offeredItems: Array.from({ length: 7 }, () => left) }
+
+    expect(rowsFor(named, 40, 99) - rowsFor(counted, 40, 99)).toBe(6)
+    // Each line fits the 38 cells beside the row indent, so it draws on the one row counted.
+    expect(offerLinesOf(named, 40)).toEqual([...Array.from({ length: 5 }, () => 'Action · Rotate the de… · 1 minute ago'), 'and 2 more'])
   })
 })

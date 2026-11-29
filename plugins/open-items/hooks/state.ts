@@ -531,10 +531,13 @@ export async function paneView($: EngineInterface, surface: Pick<PaneView, 'canT
   )
 }
 
-/** What the pane draws of `entries`: how many items other sessions left, and whether this session's own hand-off waits unclaimed. */
-function offeredOf(entries: Offer, ownKey: string): Pick<PaneView, 'offered' | 'isUnclaimed'> {
+/** What the pane draws of `entries`: how many items other sessions left and what they are, and whether this session's own hand-off waits unclaimed. */
+function offeredOf(entries: Offer, ownKey: string): Pick<PaneView, 'offered' | 'offeredItems' | 'isUnclaimed'> {
+  const others = entries.filter(entry => entry.key !== ownKey)
+
   return {
-    offered: entries.reduce((count, entry) => count + (entry.key === ownKey ? 0 : entry.ids.length), 0),
+    offered: others.reduce((count, entry) => count + entry.ids.length, 0),
+    offeredItems: others.flatMap(entry => entry.items ?? []),
     isUnclaimed: entries.some(entry => entry.key === ownKey),
   }
 }
