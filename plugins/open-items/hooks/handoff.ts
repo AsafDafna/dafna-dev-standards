@@ -233,7 +233,11 @@ async function noteMoved($: EngineInterface, all: Record<string, unknown>, sessi
 async function offerLeftovers($: EngineInterface, all: Record<string, unknown>, sessionId: string) {
   const ownKey = keyOf(sessionId)
   const nowMs = await $.clock.now()
-  const left = leftoversIn(all, (await read($, folder)) ?? '', ownKey, nowMs).map(({ key, saved }) => ({ key, ids: saved.tasks.map(task => task.id) }))
+  const left = leftoversIn(all, (await read($, folder)) ?? '', ownKey, nowMs).map(({ key, saved }) => ({
+    key,
+    ids: saved.tasks.map(task => task.id),
+    items: saved.tasks.map(({ id, kind, title }) => ({ id, kind, title, leftMs: saved.lastActiveMs })),
+  }))
   const { handoff } = await read($, header)
   const own = isUnclaimed(handoff, takenCodes(all), nowMs) ? (await read($, tasks)).filter(task => task.state === 'handing-off').map(task => task.id) : []
   const next: Offer = [...left, ...(own.length === 0 ? [] : [{ key: ownKey, ids: own }])]
@@ -343,8 +347,9 @@ async function dropOffered($: EngineInterface, sources: readonly Source[]) {
     entries.flatMap(entry => {
       const gone = sources.find(source => source.key === entry.key)?.tasks.map(task => task.id) ?? []
       const ids = entry.ids.filter(id => !gone.includes(id))
+      const items = entry.items?.filter(item => !gone.includes(item.id))
 
-      return ids.length === 0 ? [] : [{ ...entry, ids }]
+      return ids.length === 0 ? [] : [{ ...entry, ids, ...(items === undefined ? {} : { items }) }]
     }),
   )
   await refresh($)

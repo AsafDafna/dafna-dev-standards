@@ -57,6 +57,18 @@ export function ago(ms: number): string {
   return hours < 24 ? `${hours}h` : `${Math.floor(hours / 24)}d`
 }
 
+/** `just now`, `5 minutes ago`, `3 hours ago`, `4 days ago`. */
+export function agoInWords(ms: number): string {
+  const minutes = Math.floor(Math.max(0, ms) / 60_000)
+  const hours = Math.floor(minutes / 60)
+
+  if (minutes < 1) {
+    return 'just now'
+  }
+
+  return `${minutes < 60 ? plural(minutes, 'minute') : hours < 24 ? plural(hours, 'hour') : plural(Math.floor(hours / 24), 'day')} ago`
+}
+
 /** `840 B`, `2.3 KB`. */
 export function sizeOf(chars: number): string {
   return chars < 1024 ? `${chars} B` : `${(chars / 1024).toFixed(1)} KB`

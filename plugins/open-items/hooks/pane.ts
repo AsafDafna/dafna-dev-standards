@@ -1,10 +1,10 @@
 import type { ThemeKey } from 'claude-code'
 
-import type { Held, Message, Screen, Task, TaskKind } from '../types'
+import type { Held, LeftItem, Message, Screen, Task, TaskKind } from '../types'
 import { isPending, isWorking, reportOf } from './side'
 import { DONE, LATER, MAX_ASK, MAX_DETAIL, MAX_OPTION, MAX_OPTION_NOTE, PRESSED, SEEN, choseOf, isActive, isSide, optionNotesOf, waitingOf } from './tasks'
 import type { Move } from './tasks'
-import { ago, cellsOf, clip, clipCells, linesRowsOf, plural, printable, printableLines, rowsOf } from './text'
+import { ago, agoInWords, cellsOf, clip, clipCells, linesRowsOf, plural, printable, printableLines, rowsOf } from './text'
 
 /**
  * The longest title the pane and the transcript draw. `add_item` takes
@@ -21,6 +21,12 @@ export const ROW_INDENT = 2
 
 /** The fewest columns the terminal gives a focused field's text, however narrow the pane. */
 const MIN_FIELD_COLUMNS = 12
+
+/** How many left items the offer notice names; it counts the rest. */
+const MAX_OFFER_LINES = 5
+
+/** The fewest cells an offer line gives its title before it leaves out the age. */
+const MIN_OFFER_TITLE = 12
 
 /**
  * What the Open items pane draws from: the items, the screen, and what each
@@ -41,6 +47,8 @@ export type PaneView = {
   isTyping: boolean
   /** How many items other sessions left that the pane offers to take; none when absent. */
   offered?: number
+  /** The offered items the notice lists. */
+  offeredItems?: readonly LeftItem[]
   /** No session took this session's hand-off in time: the pane offers its items back. */
   isUnclaimed?: boolean
   isSaveFailing?: boolean
@@ -109,6 +117,31 @@ export function offerOf(view: Pick<PaneView, 'offered'>): string | undefined {
   return view.offered === undefined || view.offered === 0 ? undefined : `${plural(view.offered, 'item')} left by an earlier session`
 }
 
+/**
+ * `Decision · Choose a region · 4 days ago`: one line, `columns` wide less the
+ * row indent, for each of the first MAX_OFFER_LINES offered items, then
+ * `and 2 more` for the rest. The age is left out where it would cut the title
+ * to fewer than MIN_OFFER_TITLE cells.
+ */
+export function offerLinesOf(view: Pick<PaneView, 'offeredItems' | 'nowMs'>, columns: number): string[] {
+  const items = view.offeredItems ?? []
+  const room = Math.max(1, columns - ROW_INDENT)
+  const lines = items.slice(0, MAX_OFFER_LINES).map(item => {
+    const label = KIND_LABEL[item.kind]
+    const kind = label.charAt(0) + label.slice(1).toLowerCase()
+    const name = nameOf(item)
+    const age = ` · ${agoInWords(view.nowMs - item.leftMs)}`
+    const titleRoom = room - cellsOf(`${kind} · `)
+    const roomWithAge = titleRoom - cellsOf(age)
+    const shownAge = cellsOf(name) <= roomWithAge || roomWithAge >= MIN_OFFER_TITLE ? age : ''
+
+    return clipCells(`${kind} · ${clipCells(name, Math.max(1, titleRoom - cellsOf(shownAge)))}${shownAge}`, room)
+  })
+  const more = items.length - lines.length
+
+  return more > 0 ? [...lines, clipCells(`and ${more} more`, room)] : lines
+}
+
 /** `2 items moved from the previous session`; undefined when none did. */
 export function arrivedOf(view: Pick<PaneView, 'arrived'>): string | undefined {
   return view.arrived === undefined || view.arrived === 0 ? undefined : `${plural(view.arrived, 'item')} moved from the previous session`
@@ -172,7 +205,7 @@ export function openTaskOf(view: Pick<PaneView, 'shown' | 'screen'>): Task | und
 }
 
 /** A task's whole title, safe to draw. */
-export function nameOf(task: Task): string {
+export function nameOf(task: Pick<Task, 'title'>): string {
   return printable(task.title, MAX_SHOWN_TITLE)
 }
 
@@ -593,7 +626,7 @@ function listRowsOf(view: PaneView, width: number): number {
   }
 
   if (offer !== undefined) {
-    rows += rowsOf(offer, width) + buttonRowsOf(OFFER_BUTTONS.map(button => button.label), width)
+    rows += rowsOf(offer, width) + offerLinesOf(view, width).length + buttonRowsOf(OFFER_BUTTONS.map(button => button.label), width)
   }
 
   if (hasHead(view.shown)) {

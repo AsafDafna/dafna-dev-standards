@@ -106,7 +106,15 @@ export type Header = Pick<Saved, 'lastActiveMs' | 'endedMs' | 'handoff' | 'taken
  * Items the pane offers to take, by the key that holds them: those another
  * session left, or this session's own hand-off that no session took.
  */
-export type Offer = readonly { key: string; ids: readonly number[] }[]
+export type Offer = readonly {
+  key: string
+  ids: readonly number[]
+  /** What the notice draws of each item; absent for this session's own hand-off. */
+  items?: readonly LeftItem[]
+}[]
+
+/** An item another session left, as the offer names it, with when that session was last active. */
+export type LeftItem = Pick<Task, 'id' | 'kind' | 'title'> & { leftMs: number }
 
 /** A reply to item `id`, or a new side question (`'new'`), the pane holds back, as it looks like a secret. */
 export type Held = { id: number | 'new'; text: string }

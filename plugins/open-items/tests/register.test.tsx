@@ -4031,6 +4031,20 @@ describe('leftovers', () => {
     expect(leftoversIn(world.store, '/repo', 'session:session-9', NOW)).toEqual([])
   })
 
+  test('the offer names five left items, each with its kind and when its session was last active, and counts the rest', async ($, on) => {
+    const left = [savedItem(1, { kind: 'decision', title: 'Choose a region' }), ...[2, 3, 4, 5, 6].map(id => savedItem(id))]
+    seat(on, { [OLD]: keyed(left, { endedMs: NOW - HOUR_MS, lastActiveMs: NOW - 96 * HOUR_MS }) })
+    await start($)
+    const ui = await $.ui.mount(PANE)
+    const offer = await textOf(ui, 'offer')
+
+    expect(offer).toContain('6 items left by an earlier session')
+    expect(offer).toContain('Decision · Choose a region · 4 days ago')
+    expect(offer).toContain('Action · Rotate deploy key number 5 · 4 days ago')
+    expect(offer).toContain('and 1 more')
+    expect(offer).not.toContain('Rotate deploy key number 6')
+  })
+
   for (const [label, key] of [
     ['Take', 'take'],
     ['Dismiss', 'dismiss'],

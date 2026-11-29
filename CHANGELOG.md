@@ -1,5 +1,16 @@
 # Changelog
 
+## open-items 0.4.1 — the leftover offer names its items
+
+- The offer of items an earlier session left ("2 items left by an earlier
+  session") now lists each item under its count, one line each: its kind,
+  its title cut to fit, and when that session was last active, for example
+  `Decision · Choose a region · 4 days ago`. It names five items at most and
+  counts the rest (`and 3 more`). On a narrow pane, a line leaves out the
+  age where the age would cut the title to fewer than 12 characters. Before,
+  the offer showed only the count, so you could not tell whether the items
+  still mattered without taking them.
+
 ## open-items 0.4.0 — side questions
 
 - New: side questions. You leave a question for the session while Claude

@@ -44,7 +44,7 @@ Each item is a thread. A reply never closes the item. Claude answers inside the 
 
 Before Claude starts a new session, it calls `handoff_items`. This marks every open and Later item and returns a short hand-off code. Claude puts the code in the prompt of the new session. The new session calls `take_items` with the code and gets the items, their threads and your unread answers. Without the code, no session takes the items.
 
-When a session ends without a hand-off, the next session in the same folder offers the leftover items. **Take** moves them to the current session and tells Claude. **Dismiss** closes them, and Claude hears nothing.
+When a session ends without a hand-off, the next session in the same folder offers the leftover items. The offer names up to five of them, each with its kind, its title and when that session was last active, and counts the rest. **Take** moves them to the current session and tells Claude. **Dismiss** closes them, and Claude hears nothing.
 
 Items are kept per session. A resumed session gets its items back. After `/clear`, the new conversation holds no items, and the pane at once offers the earlier conversation's open and Later items with **Take** and **Dismiss**. Saved sessions are deleted after 30 days.
 

@@ -86,6 +86,7 @@ import {
   movingOf,
   nameOf,
   numberCellsOf,
+  offerLinesOf,
   offerOf,
   openTaskOf,
   placeholderOf,
@@ -1177,6 +1178,13 @@ export const register: Register = on => {
         {offered === undefined ? null : (
           <Box key="offer" flexDirection="column" flexShrink={0}>
             <Text wrap="wrap">{offered}</Text>
+            <Box flexDirection="column" paddingLeft={ROW_INDENT}>
+              {offerLinesOf(view, columns).map((line, i) => (
+                <Box key={`offer-${i}`}>
+                  <Text dimColor>{line}</Text>
+                </Box>
+              ))}
+            </Box>
             <Box flexDirection="row" flexWrap="wrap" columnGap={BUTTON_GAP}>
               {OFFER_BUTTONS.map(button => (
                 <Button
