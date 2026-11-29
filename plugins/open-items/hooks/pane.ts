@@ -25,6 +25,9 @@ const MIN_FIELD_COLUMNS = 12
 /** How many left items the offer notice names; it counts the rest. */
 const MAX_OFFER_LINES = 5
 
+/** The fewest cells an offer line gives its title before it leaves out the age. */
+const MIN_OFFER_TITLE = 12
+
 /**
  * What the Open items pane draws from: the items, the screen, and what each
  * row's words depend on. The render hook and `rowsFor` both read it, so the
@@ -117,7 +120,8 @@ export function offerOf(view: Pick<PaneView, 'offered'>): string | undefined {
 /**
  * `Decision · Choose a region · 4 days ago`: one line, `columns` wide less the
  * row indent, for each of the first MAX_OFFER_LINES offered items, then
- * `and 2 more` for the rest.
+ * `and 2 more` for the rest. The age is left out where it would cut the title
+ * to fewer than MIN_OFFER_TITLE cells.
  */
 export function offerLinesOf(view: Pick<PaneView, 'offeredItems' | 'nowMs'>, columns: number): string[] {
   const items = view.offeredItems ?? []
@@ -125,10 +129,13 @@ export function offerLinesOf(view: Pick<PaneView, 'offeredItems' | 'nowMs'>, col
   const lines = items.slice(0, MAX_OFFER_LINES).map(item => {
     const label = KIND_LABEL[item.kind]
     const kind = label.charAt(0) + label.slice(1).toLowerCase()
-    const age = agoInWords(view.nowMs - item.leftMs)
-    const title = clipCells(nameOf(item), Math.max(1, room - cellsOf(`${kind} ·  · ${age}`)))
+    const name = nameOf(item)
+    const age = ` · ${agoInWords(view.nowMs - item.leftMs)}`
+    const titleRoom = room - cellsOf(`${kind} · `)
+    const roomWithAge = titleRoom - cellsOf(age)
+    const shownAge = cellsOf(name) <= roomWithAge || roomWithAge >= MIN_OFFER_TITLE ? age : ''
 
-    return clipCells(`${kind} · ${title} · ${age}`, room)
+    return clipCells(`${kind} · ${clipCells(name, Math.max(1, titleRoom - cellsOf(shownAge)))}${shownAge}`, room)
   })
   const more = items.length - lines.length
 

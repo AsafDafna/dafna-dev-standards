@@ -374,4 +374,11 @@ describe('the list screen helpers', () => {
     // Each line fits the 38 cells beside the row indent, so it draws on the one row counted.
     expect(offerLinesOf(named, 40)).toEqual([...Array.from({ length: 5 }, () => 'Action · Rotate the de… · 1 minute ago'), 'and 2 more'])
   })
+
+  test('a narrow offer leaves out the age where it would cut the title short, and keeps it beside a title that fits', () => {
+    const left = { id: 1, kind: 'action', leftMs: NOW - 60_000 } as const
+    const view: PaneView = { ...LIST, offered: 2, offeredItems: [{ ...left, title: `Rotate ${'the deploy key '.repeat(9)}` }, { ...left, id: 2, title: 'Merge' }] }
+
+    expect(offerLinesOf(view, 32)).toEqual(['Action · Rotate the deploy ke…', 'Action · Merge · 1 minute ago'])
+  })
 })
