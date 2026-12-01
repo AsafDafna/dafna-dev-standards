@@ -1,5 +1,14 @@
 # Changelog
 
+## core 1.11.3 — the owner approves a reviewed and checked spec and plan
+
+- RULES.md, Workflow: the full process now names where the owner's approval
+  and the consistency pass sit: spec-review, then a consistency pass, then
+  the owner approves the spec; the same for the plan. In one edut-app session
+  the spec went to the owner for approval before its spec-review had run,
+  and again after review fixes with no consistency pass, which a learnings
+  note had already seen in two other repos. RULES.md 630 → 648 words.
+
 ## open-items 0.4.1 — the leftover offer names its items
 
 - The offer of items an earlier session left ("2 items left by an earlier
