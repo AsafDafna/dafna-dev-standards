@@ -3,12 +3,14 @@
 ## coo 1.0.12 — inside T3 Code, workers run as T3 threads
 
 - SKILL.md, section 1: one new line. Inside T3 Code, the lead reads the new
-  `t3.md` first; its rules replace the substrate line and the brief's
-  worktree ritual. The session is inside T3 when a `delegate_task` tool
+  `t3.md` first; its rules replace the substrate line and the parts of the
+  brief and `orchestration.md` that it names. The session is inside T3 when a `delegate_task` tool
   from the T3 Code server is listed; `T3CODE_THREAD_ID` alone does not
   count, because every process that a T3 session starts inherits it.
+- SKILL.md, Entry gate: inside T3 the borderline offer says "T3 threads",
+  and a T3 project thread that the skill started takes single-repo work.
 - New `t3.md`, read only inside T3. It replaces the worker, worktree,
-  named-teammate and review mechanics of `orchestration.md`:
+  model, named-teammate and review mechanics of `orchestration.md`:
   - Repo work runs in that repo's own T3 project, because a `delegate_task`
     child runs only in the lead's project. For another repo the lead opens
     one top-level thread in the repo's project (creating the project if
@@ -16,18 +18,19 @@
     its repo, even for one task. Starting the skill is the user's ask for
     these threads, and the lead tracks them itself.
   - A worker that needs a checkout is a `delegate_task` child with a
-    worktree that T3 makes. A short read-only one-shot may stay a native
-    foreground subagent.
+    worktree that T3 makes, and its model goes in `target.model`. A short
+    read-only one-shot may stay a native foreground subagent.
   - The simplify pass and small review fixes go back to the worker. The
-    hostile review before the PR, delta reviews included, runs on a model
-    from another vendor, on a provider of another driver kind; with none,
-    on the lead's own provider, and the lead says so.
+    hostile review before the PR, delta reviews included, reviews the
+    worker's worktree and runs on a model from another vendor, on a
+    provider of another driver kind, when the lead's provider can start
+    one; otherwise on the lead's own provider, and the lead says so.
   - T3's own instructions win on steering, waiting, stopping and
     `delegate_task` mechanics.
 - Outside T3, nothing else changes: `orchestration.md` and the rest of
   SKILL.md are as before.
-- SKILL.md 4463 → 4805 bytes, orchestration.md unchanged, t3.md new at
-  2322 bytes.
+- SKILL.md 4463 → 5052 bytes, orchestration.md unchanged, t3.md new at
+  2467 bytes.
 
 ## core 1.11.3 — the owner approves a reviewed and checked spec and plan
 
