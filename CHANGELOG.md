@@ -2,30 +2,32 @@
 
 ## coo 1.0.12 — inside T3 Code, workers run as T3 threads
 
-- SKILL.md, section 1: a new "Inside T3 Code" item, checked before the
-  herdr case. The session is inside T3 only when T3's `delegate_task` tool
-  is listed; `T3CODE_THREAD_ID` alone does not count, because every process
-  that a T3 session starts inherits it. Then:
-  - When the lead's own T3 project is the repo itself, a worker that needs
-    a checkout is a `delegate_task` child with a worktree that T3 makes.
-  - `delegate_task` refuses another project, so a repo with its own T3
-    project gets one top-level thread there (`t3_thread_launch`), started
-    with `/coo` and the brief, so it orchestrates that repo with its own
-    children. Starting the skill is the user's ask for these threads, and
-    the lead tracks them itself. The repo's Claude account is named when
-    the user's rules give it another.
-  - A repo with no T3 project of its own uses what T3 offers.
-  - The hostile review before the PR, delta reviews included, runs on a
-    model from another vendor than the one that did the work; with none
-    available, it runs on the lead's own provider and the lead says so.
-  - T3's own instructions win on how to start, steer, wait for and stop
-    workers. The role split still holds: a small review fix goes back to
-    the worker that did the work, not to a new delegate.
-- The intro points to T3's instructions for its tools. Outside T3, the
-  orientation command and the herdr and subagent cases are unchanged.
-- orchestration.md: inside T3, the steerable worker is a T3 thread, not a
-  pane. Named teammates need herdr and T3 threads both unavailable.
-- SKILL.md 4463 → 6350 bytes, orchestration.md 5986 → 6081 bytes.
+- SKILL.md, section 1: one new line. Inside T3 Code, the lead reads the new
+  `t3.md` first; its rules replace the substrate line and the brief's
+  worktree ritual. The session is inside T3 when a `delegate_task` tool
+  from the T3 Code server is listed; `T3CODE_THREAD_ID` alone does not
+  count, because every process that a T3 session starts inherits it.
+- New `t3.md`, read only inside T3. It replaces the worker, worktree,
+  named-teammate and review mechanics of `orchestration.md`:
+  - Repo work runs in that repo's own T3 project, because a `delegate_task`
+    child runs only in the lead's project. For another repo the lead opens
+    one top-level thread in the repo's project (creating the project if
+    needed), started with `/coo` and the brief; that thread orchestrates
+    its repo, even for one task. Starting the skill is the user's ask for
+    these threads, and the lead tracks them itself.
+  - A worker that needs a checkout is a `delegate_task` child with a
+    worktree that T3 makes. A short read-only one-shot may stay a native
+    foreground subagent.
+  - The simplify pass and small review fixes go back to the worker. The
+    hostile review before the PR, delta reviews included, runs on a model
+    from another vendor, on a provider of another driver kind; with none,
+    on the lead's own provider, and the lead says so.
+  - T3's own instructions win on steering, waiting, stopping and
+    `delegate_task` mechanics.
+- Outside T3, nothing else changes: `orchestration.md` and the rest of
+  SKILL.md are as before.
+- SKILL.md 4463 → 4805 bytes, orchestration.md unchanged, t3.md new at
+  2322 bytes.
 
 ## core 1.11.3 — the owner approves a reviewed and checked spec and plan
 
