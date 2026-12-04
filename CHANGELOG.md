@@ -6,25 +6,26 @@
   herdr case. The session is inside T3 only when T3's `delegate_task` tool
   is listed; `T3CODE_THREAD_ID` alone does not count, because every process
   that a T3 session starts inherits it. Then:
-  - In the lead's own T3 project, a worker that needs a checkout is a
-    `delegate_task` child with a worktree that T3 makes.
+  - When the lead's own T3 project is the repo itself, a worker that needs
+    a checkout is a `delegate_task` child with a worktree that T3 makes.
   - `delegate_task` refuses another project, so a repo with its own T3
-    project gets one top-level thread there (`t3_thread_launch`), which
-    orchestrates that repo with its own children. Starting the skill is the
-    user's ask for these threads, and the lead tracks them itself. The
-    repo's Claude account is named when the user's rules give it another.
-  - A repo with no T3 project of its own uses what T3 offers, such as a
-    worktree in the lead's own project that names the repo.
+    project gets one top-level thread there (`t3_thread_launch`), started
+    with `/coo` and the brief, so it orchestrates that repo with its own
+    children. Starting the skill is the user's ask for these threads, and
+    the lead tracks them itself. The repo's Claude account is named when
+    the user's rules give it another.
+  - A repo with no T3 project of its own uses what T3 offers.
   - The hostile review before the PR, delta reviews included, runs on a
     model from another vendor than the one that did the work; with none
-    available, it runs as outside T3 and the lead says so.
+    available, it runs on the lead's own provider and the lead says so.
   - T3's own instructions win on how to start, steer, wait for and stop
-    workers; the role split still holds.
+    workers. The role split still holds: a small review fix goes back to
+    the worker that did the work, not to a new delegate.
 - The intro points to T3's instructions for its tools. Outside T3, the
   orientation command and the herdr and subagent cases are unchanged.
 - orchestration.md: inside T3, the steerable worker is a T3 thread, not a
   pane. Named teammates need herdr and T3 threads both unavailable.
-- SKILL.md 4463 → 6200 bytes, orchestration.md 5986 → 6081 bytes.
+- SKILL.md 4463 → 6350 bytes, orchestration.md 5986 → 6081 bytes.
 
 ## core 1.11.3 — the owner approves a reviewed and checked spec and plan
 
