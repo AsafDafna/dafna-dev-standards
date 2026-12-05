@@ -1,6 +1,6 @@
 # Lead roles: design
 
-**Date:** 2026-12-05 · **Status:** draft. The owner's decisions are recorded; reviewed in two rounds; waiting for the owner's approval · **Scope:** design only. It changes the `coo` plugin. Nothing here is built.
+**Date:** 2026-12-05 · **Status:** approved by the owner after two review rounds; waiting for the other users' review · **Scope:** design only. It changes the `coo` plugin. Nothing here is built.
 
 ## Why
 
