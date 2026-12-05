@@ -21,9 +21,9 @@ Read the spec end-to-end before flagging anything. Then write the owner's brief 
 
 ### The owner's brief
 
-Before the findings, write a one-page brief of the spec for its owner. Write it from the spec's text alone, not from the author's notes or intent. The owner compares it with what they decided, so a spec that drifted from the planned design shows before a review round works on it.
+Before the findings, write a one-page brief of the spec for its owner. Write it from the spec's text alone, not from the author's notes or intent. It is not a subagent brief: it does not quote the ask, and it holds no findings. The owner compares it with what they decided, so a spec that drifted from the planned design shows before a review round works on it.
 
-Put it in a new file next to the spec, with `-brief` in place of `-design` in the name (or before `.md`). The spec itself stays unchanged. In a later round, update the brief instead of writing a new one.
+Put it in a new file next to the spec, with `-brief` in place of `-design` in the name (or before `.md`). The spec itself stays unchanged. This is the one repo file Phase 1 writes; it stays uncommitted until it goes into git with the spec after Phase 3. In a later round, update the brief instead of writing a new one.
 
 In plain words:
 - what changes and why, in two or three lines;
@@ -85,4 +85,4 @@ When all findings are walked, summarize what changed in one line, then proceed t
 
 ## Phase 3 — Final Consistency Pass
 
-Per `review-fundamentals.md`: re-read the whole spec end-to-end to catch contradictions, broken cross-references, or dangling content the Phase 2 edits introduced. Fix mechanical inconsistencies via `Edit` directly; surface anything needing a genuine new decision. Then update the owner's brief so that it matches the final text; it goes into git with the spec, and the owner approves the spec from it. Close with the one-line consistency report and stop.
+Per `review-fundamentals.md`: re-read the whole spec end-to-end to catch contradictions, broken cross-references, or dangling content the Phase 2 edits introduced. Fix mechanical inconsistencies via `Edit` directly; surface anything needing a genuine new decision. Then update the owner's brief so that it matches the final text, and again after any later spec edit before approval; it goes into git with the spec, and the owner approves the spec from it. Close with the one-line consistency report and stop.

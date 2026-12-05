@@ -8,6 +8,7 @@
   decided, so drift from the planned design shows before a review round.
 - spec-review, Phase 3: after the consistency pass, the brief is updated to
   the final text and goes into git with the spec. The owner approves from it.
+- spec-review SKILL.md 3973 -> 5261 bytes.
 
 ## coo 1.0.12 — inside T3 Code, workers run as T3 threads
 
