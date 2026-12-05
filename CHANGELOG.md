@@ -8,13 +8,15 @@
   from the T3 Code server is listed; `T3CODE_THREAD_ID` alone does not
   count, because every process that a T3 session starts inherits it.
 - SKILL.md, Entry gate: inside T3 the borderline offer says "T3 threads",
-  and a T3 project thread that the skill started takes single-repo work.
+  and a T3 thread whose first message has the project-thread line from
+  `t3.md` takes single-repo work.
 - New `t3.md`, read only inside T3. It replaces the worker, worktree,
   model, named-teammate and review mechanics of `orchestration.md`:
   - Repo work runs in that repo's own T3 project, because a `delegate_task`
     child runs only in the lead's project. For another repo the lead opens
-    one top-level thread in the repo's project (creating the project if
-    needed), started with `/coo` and the brief; that thread orchestrates
+    one top-level thread in the repo's project (the project whose root is
+    the repo, created if no listed project has that root), started with
+    `/coo`, a fixed project-thread line and the brief; that thread orchestrates
     its repo, even for one task. Starting the skill is the user's ask for
     these threads, and the lead tracks them itself.
   - A worker that needs a checkout is a `delegate_task` child with a
@@ -29,8 +31,8 @@
     `delegate_task` mechanics.
 - Outside T3, nothing else changes: `orchestration.md` and the rest of
   SKILL.md are as before.
-- SKILL.md 4463 → 5052 bytes, orchestration.md unchanged, t3.md new at
-  2467 bytes.
+- SKILL.md 4463 → 5089 bytes, orchestration.md unchanged, t3.md new at
+  2622 bytes.
 
 ## core 1.11.3 — the owner approves a reviewed and checked spec and plan
 
