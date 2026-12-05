@@ -21,11 +21,11 @@ Read the spec end-to-end before flagging anything. Then write the owner's brief 
 
 ### The owner's brief
 
-Before the findings, write a one-page brief of the spec for its owner. Write it from the spec's text alone, not from the author's notes or intent. When the session that runs the review also wrote the spec, a fresh subagent that gets only the spec file writes the brief. It is not a subagent brief: it does not quote the ask, and it holds no findings. The owner compares it with what they decided, so a spec that drifted from the planned design shows before a review round works on it.
+Before the findings, write a one-page brief of the spec for its owner. Write it from the spec's text alone, not from the author's notes or intent. The brief is not a subagent brief: it does not quote the ask, and it holds no findings. When the session that runs the review also wrote the spec, a fresh subagent that gets only the spec file writes the brief. The owner compares it with what they decided, so a spec that drifted from the planned design shows before a review round works on it.
 
-Put it in a new file next to the spec, with `-brief` in place of `-design` in the name (or before `.md`). The spec itself stays unchanged. This is the one repo file Phase 1 writes; it stays uncommitted until it goes into git with the spec after Phase 3. In a later round, update the brief instead of writing a new one. A reviewer who is not the spec's owner uses the owner's brief when it is in git, and otherwise writes their own outside the repo, next to the findings.
+Put it in a new file next to the spec, with `-brief` in place of `-design` in the name (or before `.md`). The spec itself stays unchanged. This is the only repo file the owner's review writes in Phase 1; it stays uncommitted until it goes into git with the spec after Phase 3. In a later round, update the brief instead of writing a new one. Exception: a reviewer who is not the spec's owner uses the owner's brief when it is in git, and otherwise writes their own outside the repo, next to the findings.
 
-Its first line names the spec version it matches: the date and the output of `git hash-object <spec>`. Before approval, a brief whose hash differs from the spec's is out of date.
+Its first line names the spec version it matches: the date and the output of `git hash-object <spec>` for the spec file as it is now. Before approval, a brief whose hash differs from the spec's is out of date.
 
 Then, in plain words:
 - what changes and why, in two or three lines;
@@ -87,4 +87,4 @@ When all findings are walked, summarize what changed in one line, then proceed t
 
 ## Phase 3 — Final Consistency Pass
 
-Per `review-fundamentals.md`: re-read the whole spec end-to-end to catch contradictions, broken cross-references, or dangling content the Phase 2 edits introduced. Fix mechanical inconsistencies via `Edit` directly; surface anything needing a genuine new decision. Then update the owner's brief so that it matches the final text, and again after any later spec edit before approval; it goes into git with the spec, and the owner approves the spec from it. Close with the one-line consistency report and stop.
+Per `review-fundamentals.md`: re-read the whole spec end-to-end to catch contradictions, broken cross-references, or dangling content the Phase 2 edits introduced. Fix mechanical inconsistencies via `Edit` directly; surface anything needing a genuine new decision. Then update the owner's brief so that it matches the final text, including its first line (date and hash), and again after any later spec edit before approval; it goes into git with the spec, and the owner approves the spec from it. Close with the one-line consistency report and stop.

@@ -13,7 +13,7 @@
 - A reviewer who is not the spec's owner uses the owner's brief from git,
   or writes their own outside the repo. When the reviewing session wrote
   the spec, a fresh subagent that gets only the spec writes the brief.
-- spec-review SKILL.md 3973 -> 5722 bytes.
+- spec-review SKILL.md 3973 -> 5836 bytes.
 
 ## coo 1.0.12 — inside T3 Code, workers run as T3 threads
 
