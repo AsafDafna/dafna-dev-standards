@@ -8,7 +8,12 @@
   decided, so drift from the planned design shows before a review round.
 - spec-review, Phase 3: after the consistency pass, the brief is updated to
   the final text and goes into git with the spec. The owner approves from it.
-- spec-review SKILL.md 3973 -> 5261 bytes.
+- The brief's first line names the spec version it matches (date and
+  `git hash-object`), so a stale brief shows before approval.
+- A reviewer who is not the spec's owner uses the owner's brief from git,
+  or writes their own outside the repo. When the reviewing session wrote
+  the spec, a fresh subagent that gets only the spec writes the brief.
+- spec-review SKILL.md 3973 -> 5722 bytes.
 
 ## coo 1.0.12 — inside T3 Code, workers run as T3 threads
 
