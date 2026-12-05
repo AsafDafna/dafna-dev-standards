@@ -1,6 +1,6 @@
 # Lead roles: design
 
-**Date:** 2026-12-05 · **Status:** draft. The owner's decisions are recorded; not reviewed yet · **Scope:** design only. It changes the `coo` plugin. Nothing here is built.
+**Date:** 2026-12-05 · **Status:** draft. The owner's decisions are recorded; reviewed in two rounds; waiting for the owner's approval · **Scope:** design only. It changes the `coo` plugin. Nothing here is built.
 
 ## Why
 
@@ -15,12 +15,12 @@
 |---|---|---|---|
 | Coordinator (optional) | the user | all of the user's projects | not in this plugin |
 | Lead, group scope | `/lead` in a folder of repos | the repos under that folder | when the work ends |
-| Lead, project scope | `/lead` in one repo; in T3 also a group lead | one repo | long-lived; hands off when a feature merges |
-| Lead, feature scope (optional) | a project lead | one feature that outlives one session | when the feature merges |
+| Lead, project scope | `/lead` in one repo; in T3 also a group lead or the coordinator | one repo | long-lived; hands off when a feature merges |
+| Lead, feature scope (optional) | a project lead (in a plain terminal, the user: P6) | one feature that outlives one session | when the feature merges |
 | Worker | a lead | one task | when the task ends |
 | Helper | a lead | a short read-only job | with its answer |
 
-The chain is: [coordinator] → group lead → project lead → [feature lead] → workers. The owner decided on two lead levels (a coordinator above, a project lead below). The group lead comes from the scope decision (D2). Outside T3, a group lead runs workers in each repo directly, as `/coo` does today (unchanged), so the project-lead level appears only in T3. So in T3, cross-repo work under a coordinator has three lead levels: coordinator, group lead, one project lead per repo. The user, or the coordinator for work the user asked for, opens the group lead.
+The chain is: [coordinator] → [group lead] → project lead → [feature lead] → workers. The owner decided on two lead levels (a coordinator above, a project lead below). The group lead comes from the scope decision (D2). Outside T3, a group lead runs workers in each repo directly, as `/coo` does today (unchanged), so a project lead under a group lead appears only in T3. So in T3, cross-repo work under a coordinator has three lead levels: coordinator, group lead, one project lead per repo. The user, or the coordinator for work the user asked for, opens the group lead or a project lead.
 
 ## Decisions (the owner, 2026-12-05)
 
@@ -43,7 +43,7 @@ The chain is: [coordinator] → group lead → project lead → [feature lead] �
 
 - **P1 A group lead writes no code.** It coordinates, as `/coo` does today. A small change goes to the repo's project lead in T3, or to a worker outside T3. This keeps eval K5.
 - **P2 Lead folder.** `<parent>/.leads/<repo>/state.md` for a project lead, `<parent>/.leads/state.md` for a group lead, and `<parent>/.leads/<repo>/feature-<slug>.md` for a feature lead's status. `<parent>` is the folder that holds the repo, as with `.worktrees`. The folder can hold copies of live data, so it stays outside git. It never holds secrets.
-- **P3 Vendor rule, fail-closed.** Workers and reviewers run on Claude unless the user's rules allow other vendors for that repo. Then the lead picks from the model guide that those rules name. This replaces `t3.md`'s rule that sends every hostile review to another vendor. It is a paired change: the owner's personal rules add the allow line on the same day, so cross-vendor review in the owner's own repos does not stop.
+- **P3 Vendor rule, fail-closed.** Workers, reviewers and helpers run on Claude unless the user's rules allow other vendors for that repo. Then the lead picks from the model guide that those rules name. This replaces `t3.md`'s rule that sends every hostile review to another vendor. It is a paired change: the owner's personal rules add the allow line on the same day, so cross-vendor review in the owner's own repos does not stop.
 - **P4 Cards from other vendors.** A Codex or Gemini worker asks its lead, and the lead brings the question to the user as its own card. Claude's card always takes a typed answer, and Grok's adds "Other"; Codex and Gemini cards are not checked.
 - **P5 The lead's own small change.** It works on a feature branch in its own worktree (`git worktree add`, as the repo's rules say for parallel sessions; `t3.md`'s "no checkout in the shell" is about workers). It runs the simplify pass inline and the code review in a fresh subagent; in T3 that is a review child without a worktree. The hostile review stays for worker PRs. Small changes that can run side by side go to workers.
 - **P6 Feature lead.** Its first message carries the line `Feature thread: <slug>`, like the project marker, and it writes only its own status file, never the project's `state.md`. Under herdr it is its own Claude session in a pane. In a plain terminal, the user starts a new session with `/lead` and the feature brief that the project lead wrote.
@@ -66,7 +66,7 @@ The chain is: [coordinator] → group lead → project lead → [feature lead] �
 
 Items marked with a P number follow that proposal and change if the owner rejects it.
 
-- **Rename.** `plugins/coo` → `plugins/lead`, `skills/coo` → `skills/lead`. `plugin.json`: name `lead`, version 2.0.0. The marketplace entry follows. The plugin and marketplace descriptions drop "Chief-of-Staff", which becomes the name of the owner's personal coordinator.
+- **Rename.** `plugins/coo` → `plugins/lead`, `skills/coo` → `skills/lead`. `plugin.json`: name `lead`, version 2.0.0. The marketplace entry follows. The plugin and marketplace descriptions drop "Chief-of-Staff".
 - **`SKILL.md`.**
   - Frontmatter: `/lead`; scope one repo, a group or a feature; the verbs drop "act as COO".
   - First line: today "You are the user's Chief of Staff ... and do not implement it yourself". New: the lead of a project, a group or a feature.
@@ -74,7 +74,7 @@ Items marked with a P number follow that proposal and change if the owner reject
   - Section 1: the three scopes and the lead folder (P2). Section 2 (role split): rewritten for D4 and P1. Section 3 (loop): read the state file at start and after compaction (P8), update it at the D6 events, and hand off at the D6 points (P8).
   - Briefs and reports: "ask them plainly, one at a time" gets "inside T3, with a question card" (D9, P4).
 - **`orchestration.md`.** Workers: "does not write code" holds for a group lead only (P1). Review: the reason "the role split forbids that" goes, and P5 is added. New bullet: state file and handoffs (D6, P8). The open-item hand-off stays as it is.
-- **`t3.md`.** Review line per P3. Questions per D9 and P4. Feature-lead and brainstorm threads. The new marker line.
+- **`t3.md`.** Review line per P3. Questions per D9 and P4. Feature-lead and brainstorm threads. The new marker line. Workers: "no one makes a checkout in the shell" becomes "no worker makes" (P5).
 - **Evals.** The graders of K1 to K3 and the checks of K1 to K4 name `coo`, and seven prompts (K4 to K10) open with "Act as COO". `scripts/eval-compare.sh` and `.py` accept only the suites `core` and `coo`. All ten cases start in a folder of three repos, so they test group scope only. Build order: first the behaviour change under the old name, measured against today's baseline; then a rename-only step with an A/A run. One new case that starts inside one repo (project scope, D4 and D6) is part of the build. Under P1, K5's "lead writes no code" still holds, because its session starts in a folder of repos.
 - **Docs and tooling.** `README.md`, `CONTRIBUTING.md`, `plugins/core/commands/bootstrap-repo.md` and `dedup-local-skills.md`, `plugins/core/evals/README.md`, `docs/personal-setup.md`, `CHANGELOG.md`, and `.claude/eval-targets`, which names `orchestration.md`; without the change, the eval gate stops covering that file.
 - Each user's own rules and settings that name `coo` (the `/coo` command, `enabledPlugins`) change by that user.
@@ -88,7 +88,7 @@ These tests run on today's `coo` T3 mode, before the plan. A failed test changes
 - Whether a session with default permissions can write to `<parent>/.leads`, which is outside its working folder.
 - Whether the thread list's `waiting` filter catches a thread whose card waits. In an earlier check, such threads showed as "running".
 - What an installed `coo` plugin does when its marketplace entry goes away. Both of the owner's accounts update this marketplace automatically.
-- Whether Codex and Gemini cards take a typed answer. P4 covers this without a test.
+Not tested and not needed under P4: whether Codex and Gemini cards take a typed answer.
 
 Not testable before the build: whether leads keep the state file current. The T3 mode has not run a real job yet.
 
