@@ -17,7 +17,23 @@ Reviews a spec for holes, bugs, improvements, and asks tough questions. Two-phas
 
 ## Phase 1 — Report
 
-Read the spec end-to-end before flagging anything. Then walk the five check families below and emit findings in the format defined in `review-fundamentals.md`.
+Read the spec end-to-end before flagging anything. Then write the owner's brief (below), walk the five check families and emit findings in the format defined in `review-fundamentals.md`.
+
+### The owner's brief
+
+Before the findings, write a one-page brief of the spec for its owner. Write it from the spec's text alone, not from the author's notes or intent. The owner compares it with what they decided, so a spec that drifted from the planned design shows before a review round works on it.
+
+Put it in a new file next to the spec, with `-brief` in place of `-design` in the name (or before `.md`). The spec itself stays unchanged. In a later round, update the brief instead of writing a new one.
+
+In plain words:
+- what changes and why, in two or three lines;
+- the main parts in a short table: what each does, and its limits;
+- the rules that hold across the parts;
+- what changes for other people;
+- the risks, and what the spec does about each;
+- the next steps.
+
+Mark what the spec itself calls a proposal or an open question.
 
 ### Check Families (for the `category` tag)
 
@@ -57,7 +73,7 @@ Read the spec end-to-end before flagging anything. Then walk the five check fami
 
 ### Phase 1 Output
 
-Findings flat, severity-first, one line of content each, separated by a single blank line, then a one-line tally. The full list goes to a file; the chat gets the critical and high findings, a count of the rest and the file path (see `review-fundamentals.md`).
+Findings flat, severity-first, one line of content each, separated by a single blank line, then a one-line tally. The full list goes to a file; the chat gets the brief's path first, then the critical and high findings, a count of the rest and the file path (see `review-fundamentals.md`).
 
 After the tally, prompt: *"Proceed to lock decisions? (y/n)"*
 
@@ -69,4 +85,4 @@ When all findings are walked, summarize what changed in one line, then proceed t
 
 ## Phase 3 — Final Consistency Pass
 
-Per `review-fundamentals.md`: re-read the whole spec end-to-end to catch contradictions, broken cross-references, or dangling content the Phase 2 edits introduced. Fix mechanical inconsistencies via `Edit` directly; surface anything needing a genuine new decision. Close with the one-line consistency report and stop.
+Per `review-fundamentals.md`: re-read the whole spec end-to-end to catch contradictions, broken cross-references, or dangling content the Phase 2 edits introduced. Fix mechanical inconsistencies via `Edit` directly; surface anything needing a genuine new decision. Then update the owner's brief so that it matches the final text; it goes into git with the spec, and the owner approves the spec from it. Close with the one-line consistency report and stop.

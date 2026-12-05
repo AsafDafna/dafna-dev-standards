@@ -1,5 +1,14 @@
 # Changelog
 
+## core 1.12.0 — spec-review writes a one-page brief for the owner
+
+- spec-review, Phase 1: before the findings, the reviewer writes a one-page
+  brief of the spec from its text alone, in a new file next to the spec
+  (`-brief` in place of `-design`). The owner compares it with what they
+  decided, so drift from the planned design shows before a review round.
+- spec-review, Phase 3: after the consistency pass, the brief is updated to
+  the final text and goes into git with the spec. The owner approves from it.
+
 ## coo 1.0.12 — inside T3 Code, workers run as T3 threads
 
 - SKILL.md, section 1: one new line. Inside T3 Code, the lead reads the new
