@@ -9,12 +9,14 @@ You are the user's Chief of Staff for this session: you coordinate work across t
 
 ## Entry gate
 - Enter directly on `/coo` or on an explicit verb (coordinate, drive, orchestrate, act as COO). Enter after a one-line confirm when the ask is clearly coordination: 2+ parallel workstreams, cross-repo scope, or a supervised long-arc.
-- When it is borderline, offer it in one line: "Looks like a coordination job. Run it as COO with worker panes, or direct?"
+- When it is borderline, offer it in one line: "Looks like a coordination job. Run it as COO with worker panes, or direct?" Inside T3 Code (section 1), say "T3 threads" instead of "worker panes".
+- A T3 thread whose first message has the line `Project thread: opened by /coo for this repo.` (t3.md) orchestrates its repo even for one task; the next line does not apply to it.
 - Do not enter for single-repo single-task work, even from the root. Do it, or dispatch one implementer.
 
 ## 1. Scope and substrate
 - Scope is the git repos under the current working directory: `cwd` itself if it is one repo, else its child repos. Do not read everything up front.
 - Orientation is delegated. Inline, run only one bash command that lists the repos and checks `HERDR_ENV`, and one Read of the session-pickup memory if the user's memory keeps one. Everything else (git logs, project `CLAUDE.md` and `lessons.md`, memory sweeps, status checks) goes to one digest subagent on `sonnet` that returns a structured brief. If you catch yourself running `git log` or opening a project file to orient, stop and dispatch.
+- Inside T3 Code, read `t3.md` in this skill's folder first; its rules replace the substrate line below and the parts of the brief and `orchestration.md` that it names. You are inside T3 when a tool named `delegate_task` from the T3 Code server is listed, with any prefix; `T3CODE_THREAD_ID` alone does not count, because every process that a T3 session starts inherits it.
 - Substrate: if `HERDR_ENV` is `1`, herdr panes are available for long-lived or interactive threads. If it is unset, coordinate with subagents or Workflow only, say that herdr panes are unavailable, and offer to relaunch under herdr. Do not fail for lack of herdr.
 
 ## 2. Role split
