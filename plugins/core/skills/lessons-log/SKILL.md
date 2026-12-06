@@ -9,7 +9,7 @@ A committed log of project gotchas and validated patterns, so a fresh session do
 
 ## When to read
 
-Search the file before a task that touches code, schemas, infra or workflows. Do not read it whole at session start: a large file comes back cut.
+Search the file before a task that touches code, schemas, infra or workflows. Do not read it whole: a large file comes back cut.
 
 - Search it (`grep -n -i`) for the task's anchors: file paths, function, table and column names, CLI and CI job names, error text, and the kind of change (for example `RLS policy` or `db reset`). Read the matching entries with Read `offset`/`limit`.
 - A date pointer such as "`.claude/lessons.md`, 2026-07-16" means: search for that date. A line pointer such as `lessons.md:157` can drift: check that the entry matches, else search its words.
