@@ -1,5 +1,26 @@
 # Changelog
 
+## core 1.13.1 — shorter RULES.md; the size cap is a character goal
+
+- RULES.md: a shorter title. In Workflow, shorter wording for "other
+  work", "unsure of the size", "Pass `model:`" and "Plan mode". No rule
+  changes its meaning.
+- RULES.md, Logs: the lessons line is now "Search .claude/lessons.md for
+  your topic; do not read it whole". What to log is left to the `lessons-log` skill,
+  which already says it. With the whole line moved to the skill, the
+  lessons case read the whole file in 8 of 9 runs (0 of 9 on 1.13.0), so
+  the search half stays always on. The skill's "do not read it whole" no
+  longer stops at "at session start". The subagent note in
+  `session-rules.sh` now quotes the line as it reads.
+- RULES.md 3,879 → 3,734 characters (688 → 664 words, 54 lines). On
+  Opus 5.5 that is 1,342 → 1,291 tokens. The earlier counts (about 885)
+  came from an estimate (characters ÷ 4.39) that is about 1.5 times too low
+  for this model.
+- CONTRIBUTING.md: the cap is now about 3,800 characters, a goal that keeps
+  the rules concise, not a hard line. CI still fails above 60 lines.
+- The Secrets line stays in RULES.md: in repos whose CLAUDE.md does not
+  name `secrets run`, it is the only always-loaded text that does.
+
 ## core 1.13.0 — the smallest fix covers specs and plans, and the last review pass cuts dead weight
 
 - RULES.md, Proportion: the smallest-change rule now covers a spec and a
