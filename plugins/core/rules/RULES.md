@@ -46,7 +46,6 @@
 - No leftover debug code (console.log, debugger, stray TODO).
 
 ## Logs
-- Project gotchas and validated patterns go to .claude/lessons.md. Search it for your topic; do not read it whole (lessons-log skill).
 - Significant decisions: append one line to docs/DECISIONS.md (format in its header).
 
 ## Secrets
