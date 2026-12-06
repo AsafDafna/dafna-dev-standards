@@ -46,6 +46,7 @@
 - No leftover debug code (console.log, debugger, stray TODO).
 
 ## Logs
+- Search .claude/lessons.md for your topic; do not read it whole (lessons-log skill).
 - Significant decisions: append one line to docs/DECISIONS.md (format in its header).
 
 ## Secrets

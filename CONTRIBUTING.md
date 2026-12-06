@@ -11,7 +11,7 @@ Peer-merge (either developer merges either PR) will be revisited after
 ## RULES.md size cap
 
 `plugins/core/rules/RULES.md` is injected into every session, so it stays
-small: **about 3,700 characters**. The cap is a goal that keeps the rules
+small: **about 3,800 characters**. The cap is a goal that keeps the rules
 concise, not a hard line; CI fails only above 60 lines. If a rule needs
 more room than that to state, it belongs in a skill instead of RULES.md.
 

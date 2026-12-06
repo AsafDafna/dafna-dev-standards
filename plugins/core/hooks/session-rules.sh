@@ -21,7 +21,7 @@ if [ "$1" = "subagent" ]; then
   {
     rules
     echo
-    echo "Subagents: Git, Code comments, Tests, Secrets, and the Workflow lines \"Bugs\" and \"Pass model:\" apply to your own work; the rest of Workflow, Quality gates and Logs belong to the main session that dispatched you."
+    echo "Subagents: Git, Code comments, Tests, Secrets, the Workflow lines \"Bugs\" and \"Pass model:\", and the Logs line \"Search .claude/lessons.md\" apply to your own work; the rest of Workflow, Quality gates and Logs belong to the main session that dispatched you."
   } | tr -d '\000-\010\013-\037' \
     | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e "s/$tab/\\\\t/g" \
     | awk '{ s = s $0 "\\n" }
