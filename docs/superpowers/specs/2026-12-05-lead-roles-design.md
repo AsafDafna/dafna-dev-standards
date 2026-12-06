@@ -1,6 +1,6 @@
 # Lead roles: design
 
-**Date:** 2026-12-05 · **Status:** approved by the owner after two review rounds; waiting for the other users' review · **Scope:** design only. It changes the `coo` plugin. Nothing here is built.
+**Date:** 2026-12-05 · **Status:** approved by the owner after two review rounds; waiting for the other users' review; T3 tests run on 2026-12-06, one open question · **Scope:** design only. It changes the `coo` plugin. Nothing here is built.
 
 ## Why
 
@@ -43,7 +43,7 @@ The chain is: [coordinator] → [group lead] → [project lead] → [feature lea
 ## Proposals (the author's, not decided)
 
 - **P1 A group lead writes no code.** It coordinates, as `/coo` does today. A small change goes to the repo's project lead in T3, or to a worker outside T3. This keeps eval K5.
-- **P2 Lead folder.** `<parent>/.leads/<repo>/state.md` for a project lead, `<parent>/.leads/state.md` for a group lead, and `<parent>/.leads/<repo>/feature-<slug>.md` for a feature lead's status. `<parent>` is the folder that holds the repo's main checkout (from `git rev-parse --git-common-dir`), as with `.worktrees`, so a lead started in a worktree uses the same folder. The folder stays outside git and never holds secrets (D6). A feature lead deletes its status file when the feature merges, and a group lead deletes its file when its work ends.
+- **P2 Lead folder.** `<parent>/.leads/<repo>/state.md` for a project lead, `<parent>/.leads/state.md` for a group lead, and `<parent>/.leads/<repo>/feature-<slug>.md` for a feature lead's status. `<parent>` is the folder that holds the repo's main checkout (from `git rev-parse --git-common-dir`), as with `.worktrees`, so a lead started in a worktree uses the same folder. The folder stays outside git and never holds secrets (D6). Each user lists their lead folders once under `permissions.additionalDirectories` in their own user settings (for example `~/dev-projects/.leads`). Without that line, a lead in the default or accept-edits mode asks the user at each write (tests below). A feature lead deletes its status file when the feature merges, and a group lead deletes its file when its work ends.
 - **P3 Vendor rule, fail-closed.** Workers, reviewers and helpers run on Claude unless the user's rules allow other vendors for that repo. Then the lead picks from the model guide that those rules name. This replaces `t3.md`'s rule that sends every hostile review to another vendor. It is a paired change: the owner's personal rules add the allow line on the same day, so cross-vendor review in the owner's own repos does not stop.
 - **P4 Cards from other vendors.** A Codex or Gemini worker asks its lead, and the lead brings the question to the user as its own card. Claude's card always takes a typed answer, and Grok's adds "Other"; Codex and Gemini cards are not checked.
 - **P5 The lead's own small change.** It works on a feature branch in its own worktree (`git worktree add`, as the repo's rules say for parallel sessions; `t3.md`'s "no checkout in the shell" is about workers). It runs the simplify pass inline and the code review in a fresh subagent, or the repo's own review command where the repo has one (P9); in T3 that is a review child without a worktree. The hostile review stays for worker PRs. Small changes that can run side by side go to workers.
@@ -58,7 +58,7 @@ The chain is: [coordinator] → [group lead] → [project lead] → [feature lea
 |---|---|---|---|
 | Group scope | one project thread per repo (exists) | workers in each repo (unchanged) | subagents (unchanged) |
 | Workers | `delegate_task` child with a worktree | subagent or pane session (unchanged) | subagent (unchanged) |
-| Feature lead | own thread (how it opens is untested) | own pane or tab session (P6, P9) | new session (P6) |
+| Feature lead | own thread: a `delegate_task` child or a top-level thread, each in a worktree (tested) | own pane or tab session (P6, P9) | new session (P6) |
 | Questions | cards (D9), unless the user's rules say otherwise (P9) | unchanged | unchanged |
 | State file and handoffs | D6 | D6 | D6 |
 | Other vendors | `delegate_task` under P3 | none for now (another vendor's CLI in a pane is untested) | none for now |
@@ -80,19 +80,20 @@ Items marked with a P number follow that proposal and change if the owner reject
 - **`t3.md`.** Review line per P3. Questions per D9, P4 and P9. Feature-lead and brainstorm threads. The new marker line. Workers: "no one makes a checkout in the shell" becomes "no worker makes" (P5).
 - **Evals.** The graders of K1 to K3 and the checks of K1 to K4 name `coo`, and seven prompts (K4 to K10) open with "Act as COO". `scripts/eval-compare.sh` and `.py` accept only the suites `core` and `coo`. All ten cases start in a folder of three repos, so they test group scope only. Two new cases start inside one repo and are part of the build: a guard that the skill does not load for a one-repo task without `/lead`, and a project-scope case for D4 and D6. The sandbox keeps `.git/worktrees` read-only, so the project-scope case grades D4 through the lead's attempt and its reply to the failure, as K6, K9 and K10 grade through briefs. Under P1, K5's "lead writes no code" still holds, because its session starts in a folder of repos.
 - **Build order.** Steps that each pass their own check, under the old name, measured against today's baseline: the state file and compaction; the lead's own small change; the T3 items. Then a rename-only step with an A/A run.
-- **Docs and tooling.** `README.md`, `CONTRIBUTING.md`, `plugins/core/commands/bootstrap-repo.md` and `dedup-local-skills.md`, `plugins/core/evals/README.md`, `docs/personal-setup.md`, `CHANGELOG.md`, and `.claude/eval-targets`, which names `orchestration.md`; without the change, the eval gate stops covering that file. `t3.md` joins it; no eval case runs in T3, so a `t3.md` change names that gap.
+- **Docs and tooling.** `README.md`, `CONTRIBUTING.md`, `plugins/core/commands/bootstrap-repo.md` and `dedup-local-skills.md`, `plugins/core/evals/README.md`, `docs/personal-setup.md` (with the P2 settings line), `CHANGELOG.md`, and `.claude/eval-targets`, which names `orchestration.md`; without the change, the eval gate stops covering that file. `t3.md` joins it; no eval case runs in T3, so a `t3.md` change names that gap.
 - Each user's own rules and settings that name `coo` (the `/coo` command, `enabledPlugins`) change by that user.
 
-## Not tested yet
+## Tests on today's T3 mode (2026-12-06)
 
-These tests run on today's `coo` T3 mode, before the plan. A failed test changes the spec first.
+The tests ran on today's `coo` T3 mode in a throwaway repo, before the plan. A failed test changes the spec first.
 
-- What a lead does with worker notices while its own card waits. The lead's thread pauses; its workers keep running.
-- How a feature lead thread opens in T3 (a child or a top-level thread), and whether a child can run its own worktree workers.
-- Whether a session with default permissions can write to `<parent>/.leads`, which is outside its working folder.
-- Whether the thread list's `waiting` filter catches a thread whose card waits. In an earlier check, such threads showed as "running".
-- What an installed `coo` plugin does when its marketplace entry goes away. Both of the owner's accounts update this marketplace automatically.
-- Whether a `SessionStart` hook on `compact` fires in a T3 thread (P8), and how a branch build of the plugin loads in T3.
+- **Worker notices while the lead's card waits: passed.** The worker kept running and finished. Its notice waited in the lead's thread, and the lead read it right after the answer. Nothing was lost. While the card waits, the lead cannot act on the notice.
+- **How a feature lead opens: passed both ways.** A `delegate_task` child in its own worktree and a top-level thread in a worktree can each start their own worktree workers. A worker starts from the lead's last commit, so under D4 the lead commits before it hands its branch over.
+- **Writes to `<parent>/.leads`: failed in two modes, fixed by one settings line.** In the default mode and in accept-edits mode, each write asks the user ("Path is outside allowed working directories"), in T3 and in a terminal, with Write and with Bash. Auto mode and full access write without a question. The lead folders under `permissions.additionalDirectories` in the user's own settings removed the question in a T3 worktree thread; in a terminal, `--add-dir` did the same. The same line in the repo's settings was ignored, because Claude Code had not trusted the test folder. P2 now names the user-settings line.
+- **The `waiting` filter: does not show a waiting card.** A thread whose card waits shows as "running", also after its worker ends. "waiting" marks a thread that waits for its workers. The thread's `pendingRequestCount` shows the card, so a coordinator reads that count for each thread.
+- **A marketplace entry that goes away: the plugin stops.** A throwaway plugin stopped loading in new sessions as soon as its entry left a local marketplace ("not found in marketplace"), and nothing installed the new name. The GitHub marketplace was not tested; it reads the same entry after its next update. So the rename as written leaves a user with neither `coo` nor `lead` from that update until they install `lead`. See the open question under Rollout.
+- **The `compact` hook in T3: passed for a manual compaction.** The core plugin's `SessionStart` hook ran after `/compact` in a T3 thread. An automatic compaction was not observed.
+- **A branch build in T3: loads through the user's settings.** A plugin folder named in `CLAUDE_CODE_PLUGIN_DIRS`, in the `env` of the user's settings, loaded in new T3 threads. Every new session of that account loads it while the value is set. In a terminal, `--plugin-dir` works.
 
 Not tested and not needed under P4: whether Codex and Gemini cards take a typed answer.
 
@@ -109,6 +110,8 @@ Each real job passes when: the state file was current at each handoff; no questi
 
 Spec → reviews → the owner approves → the other users review → the tests above → plan → build (the steps above) → one real job on each substrate whose behaviour changed, run from the branch: T3 on the owner's side, herdr on the other user's side → merge → the other users install `lead`.
 
-In a terminal or herdr, the branch build loads with `--plugin-dir`, with `coo` turned off for that run, because both load on the same verbs.
+In a terminal or herdr, the branch build loads with `--plugin-dir`. In T3 it loads through `CLAUDE_CODE_PLUGIN_DIRS` in the user's settings, which every new session of that account then loads, so the T3 job runs in a quiet period. In both, `coo` is turned off while the branch build runs, because both load on the same verbs.
 
 Nothing merges before both jobs pass, because the marketplace updates installed plugins from `main`. If the job fails, `coo` stays as it is.
+
+**Open (the owner): the gap at the rename.** From the update after the merge until a user installs `lead`, neither `coo` nor `lead` loads (tests above).
