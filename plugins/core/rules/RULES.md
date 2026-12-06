@@ -1,13 +1,13 @@
 [dafna-core rules v1.0.0]
 
-# Shared dev-workflow rules (dafna-dev-standards/core)
+# Shared dev-workflow rules
 
 ## Workflow
 - Big or risky work gets the full process: a new feature of more than a few files, a database or RLS change, auth or permissions, payments, a bulk or irreversible action on production data, or a change to a contract between repos. The full process is brainstorming -> spec (committed to git) -> spec-review -> consistency pass -> the owner approves the spec -> plan (a writing-plans file) -> plan-review -> consistency pass -> the owner approves the plan -> subagent implementers -> code review. The main session orchestrates, reviews and runs the quality gates.
-- Other work goes straight to code: make the change inline and run the quality gates below before the PR.
-- Unsure of a task's size: treat it as the smaller kind and say so in one line. Unsure whether it touches production data, auth, RLS or payments: treat it as big.
-- Pass `model:` on every dispatch, chosen by the job: a lighter model for mechanical work, opus for real work, Fable only when opus fell short.
-- Plan mode is for execution planning, not for feature design.
+- Other work goes straight to code, inline, then through the quality gates.
+- Unsure of the size: treat it as small and say so in one line. Unsure whether it touches production data, auth, RLS or payments: treat it as big.
+- Pass `model:` on every dispatch: a lighter model for mechanical work, opus for real work, Fable only when opus fell short.
+- Plan mode is for execution planning, not feature design.
 - Bugs: find the root cause, fix, verify; do not patch on a guess.
 - Parallel sessions in one repo use git worktrees, not a shared checkout.
 
