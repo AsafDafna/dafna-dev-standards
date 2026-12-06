@@ -2,11 +2,11 @@
 
 ## core 1.13.1 — shorter RULES.md; the size cap is a character goal
 
-- RULES.md, Workflow: shorter wording for "other work", "unsure of the
-  size", "Pass `model:`" and "Plan mode", and a shorter title. No rule
+- RULES.md: a shorter title. In Workflow, shorter wording for "other
+  work", "unsure of the size", "Pass `model:`" and "Plan mode". No rule
   changes its meaning.
-- RULES.md, Logs: the lessons line keeps only "search it for your topic;
-  do not read it whole". What to log is left to the `lessons-log` skill,
+- RULES.md, Logs: the lessons line is now "Search .claude/lessons.md for
+  your topic; do not read it whole". What to log is left to the `lessons-log` skill,
   which already says it. With the whole line moved to the skill, the
   lessons case read the whole file in 8 of 9 runs (0 of 9 on 1.13.0), so
   the search half stays always on. The skill's "do not read it whole" no
