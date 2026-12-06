@@ -1,5 +1,25 @@
 # Changelog
 
+## core 1.13.0 — the smallest fix covers specs and plans, and the last review pass cuts dead weight
+
+- RULES.md, Proportion: the smallest-change rule now covers a spec and a
+  plan too, and a new rule, check or test counts as an addition. A new line:
+  a check that can run now runs during the design, and the spec records its
+  result, never a step to run it later. RULES.md 53 → 54 lines, 648 → 688
+  words, about 840 → 885 tokens (over the ~800 cap, as main already was).
+- review-fundamentals.md, Phase 3: before the consistency re-read, the
+  reviewer cuts dead weight: each part that serves no line of the ask and
+  prevents no real failure, also a part that this round's fixes added. A
+  user's decision is a line of the ask. Each cut is named in the chat with
+  its size, the consistency re-read then looks for damage from the cuts too,
+  and the closing line counts the cuts. spec-review and plan-review name the
+  step in their Phase 3. review-fundamentals.md 5822 → 6185 bytes, each
+  skill +35 bytes.
+- Why: in one design-and-plan session, each review round added text (stop
+  rules, live checks deferred as build steps, rules on top of earlier review
+  fixes, duplicate tests), and nothing removed it until the owner asked for
+  a sweep.
+
 ## core 1.12.0 — spec-review writes a one-page brief for the owner
 
 - spec-review, Phase 1: before the findings, the reviewer writes a one-page

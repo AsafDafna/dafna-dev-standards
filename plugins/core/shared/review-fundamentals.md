@@ -27,7 +27,9 @@ Incremental application means nothing is lost if the session is interrupted.
 
 ### Phase 3 — Final Consistency Pass
 
-After all Phase 2 edits are applied, re-read the **entire** doc end-to-end one more time. Incremental edits made in isolation can introduce new problems even when each was correct on its own. Hunt specifically for damage the edits caused:
+After all Phase 2 edits are applied, first cut dead weight. Re-read the whole doc against the ask. Remove each part that serves no line of the ask and prevents no failure that can really happen. This includes a part that this round's fixes added. A user's decision is a line of the ask. In the chat, name each cut in one line with its size (before → after).
+
+Then re-read the **entire** doc end-to-end one more time. Incremental edits and cuts made in isolation can introduce new problems even when each was correct on its own. Hunt specifically for damage the edits and cuts caused:
 
 - **Contradictions** — an edit to one section now conflicts with a statement left unchanged elsewhere.
 - **Broken cross-references** — a section, step, or term renamed/removed by an edit is still referenced by its old name elsewhere ("see step 3", "as defined above").
@@ -37,7 +39,7 @@ After all Phase 2 edits are applied, re-read the **entire** doc end-to-end one m
 
 Fix anything found via `Edit` directly (these are mechanical consistency repairs, not new design decisions — no need to re-ask). If a fix would require a genuine new decision, surface it to the user instead of guessing.
 
-Close with a one-line report: either *"Consistency pass clean — N findings applied, no new issues."* or *"Consistency pass fixed M follow-on issues from the edits."* Then stop.
+Close with a one-line report: either *"Consistency pass clean — N findings applied, K cuts, no new issues."* or *"Consistency pass fixed M follow-on issues from the edits, K cuts."* Then stop.
 
 ## Rounds
 

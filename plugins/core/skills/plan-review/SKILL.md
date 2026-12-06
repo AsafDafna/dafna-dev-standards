@@ -81,4 +81,4 @@ When all findings are walked, summarize what changed in one line, then proceed t
 
 ## Phase 3 — Final Consistency Pass
 
-Per `review-fundamentals.md`: re-read the whole plan end-to-end to catch contradictions, broken cross-references (e.g. "see step 3" after steps were inserted/removed), step-numbering drift, or dangling content the Phase 2 edits introduced. Fix mechanical inconsistencies via `Edit` directly; surface anything needing a genuine new decision. Close with the one-line consistency report and stop.
+Per `review-fundamentals.md`: cut dead weight, then re-read the whole plan end-to-end to catch contradictions, broken cross-references (e.g. "see step 3" after steps were inserted/removed), step-numbering drift, or dangling content the Phase 2 edits and the cuts introduced. Fix mechanical inconsistencies via `Edit` directly; surface anything needing a genuine new decision. Close with the one-line consistency report and stop.

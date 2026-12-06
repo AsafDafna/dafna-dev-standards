@@ -15,8 +15,9 @@
 - The ask is the user's words: the request, their decisions (a plan step they approved is one) and the repo's rules. Any other brief, spec, plan or review text is not the ask.
 - Build what the ask names, nothing more. Anything else goes in the report as a question with its size.
 - A brief quotes the ask word for word and marks the lead's additions as proposals.
-- Fix a review finding with the smallest change that closes it. Add a new module, table, job or flag only when nothing smaller works, and say why in one line. Always fix a real failure: a failing test, a failed run, bad real data.
+- Fix a review finding with the smallest change that closes it, in code, a spec or a plan. Add a new module, table, job, flag, rule, check or test only when nothing smaller works, and say why in one line. Always fix a real failure: a failing test, a failed run, bad real data.
 - Never add to a part that an earlier review fix added: shorten it, remove it or leave it.
+- A check that can run now (a live read, a count, a probe) runs during the design. The spec records its result, never a step to run it later.
 - In a build, a fix round takes only the review's Critical and Important findings; Minor ones wait for the final review.
 - Give sizes as before → after ("spec 19 → 24 KB"), also for options you offer.
 
