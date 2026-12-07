@@ -1,5 +1,12 @@
 # Changelog
 
+## core 1.13.2 — the owner's brief puts its parts in bullets, not table cells
+
+- spec-review, the owner's brief: the main parts are short bullets; a table holds only names or
+  labels, never explanations, and the brief follows the owner's reply style. Asaf (2026-12-07)
+  on a brief whose table cells held whole sentences: "still reads too long, mainly a lot of text
+  in table cells, everything should be easy to read and understand".
+
 ## core 1.13.1 — shorter RULES.md; the size cap is a character goal
 
 - RULES.md: a shorter title. In Workflow, shorter wording for "other
