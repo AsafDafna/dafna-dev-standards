@@ -27,9 +27,9 @@ Put it in a new file next to the spec, with `-brief` in place of `-design` in th
 
 Its first line names the spec version it matches: the date and the output of `git hash-object <spec>` for the spec file as it is now. Before approval, a brief whose hash differs from the spec's is out of date.
 
-Then, in plain words:
+Then, in plain words and in the style the owner's rules set for replies:
 - what changes and why, in two or three lines;
-- the main parts in a short table: what each does, and its limits;
+- the main parts as short bullets: what each does, and its limits. Use a table only for names or labels, never for explanations;
 - the rules that hold across the parts;
 - what changes for other people;
 - the risks, and what the spec does about each;
