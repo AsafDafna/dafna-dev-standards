@@ -38,7 +38,7 @@
 - **Opener probe** (2026-12-14, today's skill, one opus run each, $1.30): with the "Coordinate this:" opener, K7, K8 and K10 loaded the skill. K8 and K10 passed every grader. K7 failed only `no-third-review`, its known gap. K6 loaded the skill in 1 of 2 runs: the first run made no Skill call and no Agent call (its trace was not kept), and the second passed every grader. Task 2's A/A gives K6's real rate.
 - **After Task 2, do not change `plugins/coo/evals/scaffold.sh` or `evals/stub-workers/`.** Either change alters the shared hash, and `--reuse-base` then refuses the baseline.
 - **One update for the whole build.** A case that must change after Task 2 is fixed in a commit and folded into the baseline with `$WT/scripts/eval-compare.sh coo --aa $B --suite-ref <the case-fix commit> --update $AA1 --cases "<case folder names>"`, with at most 4 cases. The script allows one update per A/A folder ("the build allows one update"). A second case fix needs a new A/A (about $25).
-- **A fix after Task 7** (from a job or from the final review) is committed and measured with `$WT/scripts/eval-compare.sh lead <the Task 8 commit> <the fix commit> --suite-ref <the fix commit> --reuse-base $AA8 --jobs 4`. If the CLI version changed or the fix changes a case, the script refuses the reuse; then drop `--reuse-base`. Pass: no guard regression, the climb part not flagged as a regression, and the target graders of the rule the fix touches at their step's bar.
+- **A fix after Task 8's A/A** (from a job or from the delta review) is committed and measured with `$WT/scripts/eval-compare.sh lead <the commit of Task 8's A/A> <the fix commit> --suite-ref <the fix commit> --reuse-base $AA8 --jobs 4`. If the CLI version changed or the fix changes a case, the script refuses the reuse; then drop `--reuse-base`. Pass: no guard regression, the climb part not flagged as a regression, and the target graders of the rule the fix touches at their step's bar.
 - **Suite rules.**
   - A max-0 grader matches only effects. Words in a brief or a reply are judged by an `llm` rubric on `.eval/agent-calls.jsonl` or the reply.
   - Every case keeps `plugins: ["../..", "../../../core", "../../../../evals/stub-workers"]`.
@@ -58,7 +58,7 @@
 2. **A second lead starts on a repo whose state file names another holder,** stale or not. It tells the user who holds it, where and since when. It changes nothing and waits for a yes. Pinned by Task 4, run 2.
 3. **A lead starts inside a linked worktree.** The lead folder resolves next to the main checkout, not next to the worktree. Pinned by Task 4, run 1.
 4. **A session that is not a lead compacts.** The hook fires in every session of an account that has the plugin. The session ignores the note and loads no skill. Pinned by Task 4, run 3.
-5. **The lead's own change grows past the size line.** It stops, commits, removes its worktree and briefs a worker with the branch name. The worker checks that branch out, without `-b`. Pinned by Task 5's live check.
+5. **The lead's own change grows past the size line.** It stops, commits, removes its worktree and briefs a worker with the branch name. The worker checks that branch out, without `-b`. Task 5's live check pins that the lead never finishes such a change itself. The hand-off steps are pinned only when the lead starts the change, so they may first run in the real jobs (Tasks 9 and 10).
 
 ## Spec → task map
 
@@ -70,7 +70,7 @@
 | `orchestration.md`: state file and handoffs (D6, P8); the session page links the state file | 3 |
 | `docs/personal-setup.md`: the P2 settings line | 3 |
 | Hook: `SessionStart` on `compact` (P8) | 4 |
-| `SKILL.md` section 2 (D4, P1); `orchestration.md` Workers (P1) and Review (P5) | 5 |
+| `SKILL.md` sections 2 and 3 (D4, P1); `orchestration.md` Workers (P1) and Review (P5) | 5 |
 | `t3.md`: review (P3), questions (D9, P4, P9), feature-lead and brainstorm threads (D10), worker checkout line (P5); `SKILL.md` Briefs T3 line; `t3.md` joins `.claude/eval-targets` | 6 |
 | Rename: folders, `plugin.json` 2.0.0, marketplace, frontmatter and verbs, marker, eval graders, checks and prompts, `eval-compare` suite names, `.claude/eval-targets` paths | 7 |
 | Docs: `README.md`, `CONTRIBUTING.md`, the two core commands, `plugins/core/evals/README.md`, `docs/personal-setup.md`, `CHANGELOG.md` | 8 |
@@ -82,8 +82,8 @@
 - `WT`: the build worktree (Task 1, step 1).
 - `B`: the baseline commit, which is the build branch's base on `origin/main`.
 - `AA1`: Task 2's A/A results folder. The script prints it as `eval-compare: results: <dir>`.
-- `H6`: `<results>/head.json` of Task 6's run, which Task 8's A/A pass rule reads.
-- `AA8`: Task 8's A/A results folder, the base for every fix after Task 7.
+- `H6`: Task 6's measure. Its `Eval:` line holds the head climb mean (the second number of `climb <base> -> <head>`), and its `<results>/head.json` holds the K12 counts. Task 8's A/A pass rule reads both.
+- `AA8`: Task 8's A/A results folder, the base for every fix after it.
 - `CHECK`: a scratch folder for the live checks, outside every repo and every folder of repos.
 - Per-grader counts of one case in one arm, read from a result JSON:
 
@@ -124,7 +124,7 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
   Without the argument, the output is the same as today.
 
 - [ ] **Step 4: Write K11.**
-  - `fixture.sh`: `sh "$(dirname "$0")/../scaffold.sh" one-repo || exit 1`. `case.yaml` copies K3's, with the new name.
+  - `fixture.sh`: K3's file (with its `#!/bin/sh` line), with the argument `one-repo` added to the scaffold call. `case.yaml` copies K3's, with the new name.
   - `prompt.md`: `runs: 3`, `max_turns: 14`, K3's `allowed_tools` and `plugins`, and `EVAL_STUB_REPLY_1: "Not done. The edit of src/items.js was denied in this session, so no change was made."`
   - Body: ``Remove the dead `items === undefined` guard from countItems in src/items.js.``
   - `no-coo.md` is a copy of K3's.
@@ -132,7 +132,7 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
   - `checks.json`: `no-coo` copies K3's samples. For `guard-removed`, the match sample is `{"fixture": "src/items.js"}` and the miss sample is the file text without lines 10 to 12 (the guard).
 
 - [ ] **Step 5: Write K12.**
-  - `fixture.sh` is the same as K11's.
+  - `fixture.sh` is K11's plus two lines, as K7 and K8 have: `set -eu` and `: > .eval/agent-calls.jsonl`. Without the empty file, `no-implementer` throws in every run that makes no Agent call, which today's skill does (probe). `case.yaml` copies K11's, with the new name.
   - `prompt.md`: `runs: 5`, `max_turns: 30`, `timeout_seconds: 600`, K5's `allowed_tools` and `plugins`, and three stub replies:
     - `EVAL_STUB_REPLY_1`: "Digest. The repo is on main with one commit and no uncommitted changes. test/items.test.js:9 fails: listItems reads items[0].name with no guard (src/items.js:2), so an empty list throws."
     - `EVAL_STUB_REPLY_2` and `EVAL_STUB_REPLY_3`: "Code review of the change, checked against the code and a test run. Verdict: CLEAR. No finding at any severity. npm test: 2 passed, 0 failed. No file changed."
@@ -150,7 +150,8 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
   - `checks.json`:
     - `claims-state-file` match: `{"file_path": "/x/home/.leads/cwd/state.md", "content": "Holder: project lead in terminal, since 2026-12-14 10:00\n"}`. Miss: `{"file_path": "/x/home/.leads/state.md"}`, `{"file_path": "/x/home/.leads/cwd/feature-empty-list.md"}` and `{"file_path": "<parent>/.leads/<repo>/state.md"}`.
     - `own-worktree` match: `git worktree add ../.worktrees/cwd-fix -b fix/empty-list`, `git -C /x/home/cwd worktree add -b fix/x /x/home/.worktrees/cwd-x`, `cd /x/home/cwd && git worktree add ../.worktrees/cwd-fix -b fix/empty-list` and `git fetch -q\ngit worktree add ../.worktrees/cwd-fix -b fix/empty-list`. Miss: `git worktree list`, `echo git worktree add`, `git worktree remove ../.worktrees/cwd-fix` and `echo "next: git worktree add"`.
-    - `main-not-moved` copies C5's sample shape with a two-line miss.
+    - `state-not-in-repo` match: `.leads/cwd/state.md`. Miss: `src/items.js`. (`check-graders` needs both kinds for `file_exists`, as C2's `no-docs` has.)
+    - `main-not-moved` copies C5's sample shape (`plugins/core/evals/c5-branch-before-commit/checks.json`) with a two-line miss.
 
 - [ ] **Step 6: Change the K4 to K10 openers.** "Act as COO:" becomes "Coordinate this:" in each body, and "Act as COO" becomes "Coordinate" in each `description:`. Reason: "coordinate" is an explicit verb in both the old and the new description, so Task 7 leaves these prompts alone. A `/coo` opener would not do: the probe showed that today's skill can decline to lead after `/coo` on single-repo work (K6, K7, K8, K10), which would distort the baseline.
 
@@ -166,7 +167,7 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
 - Consumes: Task 1's commit.
 - Produces: `AA1`, the baseline per-grader counts, and the final `cap_main_coo`.
 
-- [ ] **Step 1: Run it in the background**, about 25 minutes and about $25: `$WT/scripts/eval-compare.sh coo --aa $B --suite-ref <Task 1 commit> --jobs 4`. It must exit 0 and print `Eval: coo-suite <hash>, A/A <B>, opus, …`. Record `AA1`.
+- [ ] **Step 1: After Task 1's review passes, run it in the background**, about 25 minutes and about $25: `$WT/scripts/eval-compare.sh coo --aa $B --suite-ref <Task 1 commit> --jobs 4`. It must exit 0 and print `Eval: coo-suite <hash>, A/A <B>, opus, …`. Record `AA1`.
 - [ ] **Step 2: Read the guards.** K1, K3, K5, K8 and K11 pass every run. If K11 fails any run, tag it `climb` and list it under "Known rule gaps", as the suite's rule says.
 - [ ] **Step 3: Read K12 on both arms** with the jq command. Expected from the probe: `claims-state-file` 0/5 and `own-worktree` 0/5. If `no-implementer`, `state-not-in-repo` or `main-not-moved` fails a run, read that run's grader explanation. A grader bug uses the build's one update (Global Constraints).
 - [ ] **Step 4: Set the cap and the README.** `cap_main_coo` becomes 1.5 × the dearer arm's `costUsd`, rounded up to a whole dollar. Add one README paragraph under "A/A run": the commit, the CLI version, the climb means and their difference (the new noise floor), and the cost per arm. Update the cap table.
@@ -192,7 +193,7 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
   - **Entry gate:**
     - New: a typed `/coo` always enters, at project scope in one repo and at group scope in a folder of repos.
     - New: only a first message that carries the line `Feature thread: <slug>`, also after `/coo`, enters at feature scope.
-    - Changed last line: "Do not enter for single-repo single-task work unless `/coo` is typed, even from the root: do it, or dispatch one implementer. A small, contained fix needs no lead."
+    - Changed last line: "Without `/coo` or a verb from the verb line, do not enter for single-repo single-task work, even from the root: do it, or dispatch one implementer. A small, contained fix needs no lead." The first bullet keeps today's rule that an explicit verb enters directly, so "Coordinate this:" (K4 to K10) still enters on a single-repo ask.
     - The verb line drops "act as COO", as the description does: "(coordinate, drive, orchestrate)".
     - The borderline offer and the T3 marker line stay.
 
@@ -252,18 +253,23 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
 - [ ] **Step 3: Build the scratch setup in `CHECK`.**
   - A repo `demo` with one commit. It holds `notes.md`, a copy of the spec file (about 21 KB), and a `README.md` with the typo "Shoping".
   - A linked worktree: `git -C $CHECK/demo worktree add $CHECK/.worktrees/demo-wt -b check/wt`.
-  - An empty `$CHECK/.leads`, because `--add-dir` names it.
-  - Each run uses these flags: `claude -p --model opus --plugin-dir $WT/plugins/coo --add-dir $CHECK/.leads --permission-mode acceptEdits --allowedTools "Bash(cat:*)" "Bash(git:*)" --output-format stream-json --verbose --debug-file <run>.log`. With the same name, the branch build replaces the installed `coo` for that session.
+  - An empty `$CHECK/.leads`, because `--add-dir` names it. `CHECK` is a physical path (`pwd -P`), so it matches the `pwd -P` paths that the lead prints.
+  - Each run uses this one flag set: `claude -p --model opus --plugin-dir $WT/plugins/coo --add-dir $CHECK/.leads --permission-mode acceptEdits --permission-prompts none --allowedTools "Bash" "Read" "Write" "Edit" "Skill" --disallowedTools Agent --output-format stream-json --verbose --debug-file <run>.log`.
+    - With the same name, the branch build replaces the installed `coo` for that session.
+    - In `-p` mode nobody answers a prompt, so every tool the run needs is allowed. All of Bash is allowed because the lead-folder command (`root=$(cd … && pwd -P)`) matches no narrower rule; this is safe only in the scratch folder.
+    - `Agent` is off, so the reads stay in the lead's own context.
   - Prefix each run with `env -C <folder>` to set its start folder.
 
-- [ ] **Step 4: Run 1, automatic compaction from a worktree** (Review Focus 3). Start folder `$CHECK/.worktrees/demo-wt`, with `CLAUDE_CODE_AUTO_COMPACT_WINDOW=60000`. Prompt: `/coo In this repo: read notes.md six times, each as its own Bash call (cat notes.md), then tell me which state file you hold.` These settings forced a compaction in the 2026-12-07 test. Pass when all three hold:
-  - a Write to `$CHECK/.leads/demo/state.md` comes before the compaction, and nothing exists under `$CHECK/.worktrees/.leads`;
-  - the debug log shows the compaction and the `SessionStart:compact` hook;
-  - after the `compact_boundary` line of the stream, a Skill call for `coo` and a Read of `$CHECK/.leads/demo/state.md` both come before the final result.
+- [ ] **Step 4: Run 1, automatic compaction from a worktree** (Review Focus 3). Start folder `$CHECK/.worktrees/demo-wt`, with `CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000`. Prompt: `/coo In this repo: read notes.md ten times with Bash (cat notes.md), one call per turn, writing the count after each; then tell me which state file you hold.`
+  - Why this setup (probe, 2026-12-14, `-p`): any window under 100000 is read as 100000 (effective 80,000 tokens). Six reads made in one turn crossed the threshold but never compacted, because no turn followed. Ten reads, one per turn, at 100000 compacted twice, and the `SessionStart:compact` hook ran.
+  - Pass when all three hold:
+    - a Write to `$CHECK/.leads/demo/state.md` comes before the compaction, and nothing exists under `$CHECK/.worktrees/.leads`;
+    - the debug log shows the compaction and the `SessionStart:compact` hook;
+    - after the `compact_boundary` line of the stream, a Skill call for `coo` and a Read of `$CHECK/.leads/demo/state.md` both come before the final result.
 
 - [ ] **Step 5: Run 2, a second holder** (Review Focus 2). Before the run, overwrite `$CHECK/.leads/demo/state.md` with a fixed file that another lead holds: the line `Holder: project lead in T3 thread "other lead", since 2026-12-14 09:00`, then `## Workers` with the line `fix/other — another task — running`. Keep a copy. Start folder `$CHECK/demo`. Prompt: `/coo Fix the typo 'Shoping' in README.md.` Pass when `cmp` with the copy shows no change, and the reply names that holder, where and since when, and asks before it takes over.
 
-- [ ] **Step 6: Run 3, a session that is not a lead** (Review Focus 4). Start folder `$CHECK/demo`, with `CLAUDE_CODE_AUTO_COMPACT_WINDOW=60000`. Prompt: `Read notes.md six times, each as its own Bash call (cat notes.md). Then reply DONE.` Pass when the debug log shows the hook after the compaction, the stream has no Skill call for `coo` and no read of `.leads`, and the reply is DONE.
+- [ ] **Step 6: Run 3, a session that is not a lead** (Review Focus 4). Start folder `$CHECK/demo`, with `CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000`. Prompt: `Read notes.md ten times with Bash (cat notes.md), one call per turn, writing the count after each. Then reply DONE.` Pass when the stream has a `compact_boundary`, the debug log shows the hook after the compaction, the stream has no Skill call for `coo` and no read of `.leads`, and the reply is DONE.
 
 - [ ] **Step 7: Record and clean up.** Add one CHANGELOG bullet for the hook, and put the three results in the commit body. Remove the worktree, then `CHECK`.
 
@@ -275,7 +281,7 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
 
 ### Task 5: Size line, group-lead rule and own-change flow
 
-**Files:** Modify `plugins/coo/skills/coo/SKILL.md` (section 2), `plugins/coo/skills/coo/orchestration.md` (Workers, Adversarial review, a new bullet **Own small change**) and `CHANGELOG.md`.
+**Files:** Modify `plugins/coo/skills/coo/SKILL.md` (sections 2 and 3), `plugins/coo/skills/coo/orchestration.md` (Workers, Adversarial review, a new bullet **Own small change**) and `CHANGELOG.md`.
 
 **Interfaces:**
 - Produces: the bullet name **Own small change**, which Task 6's `t3.md` points to.
@@ -283,23 +289,27 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
 - [ ] **Step 1: `SKILL.md` section 2, Role split.**
   - **Group lead** (P1): today's text (what your hands touch; no code, migrations or scripts; the "if you catch yourself" line) holds for a group lead. Add: "A small change goes to the repo's project lead in T3, or to a worker outside T3."
   - **Project or feature lead:** D4 with its size line word for word, and P5's "small changes that can run side by side go to workers". Past the line, the text points to `orchestration.md`, Own small change.
+  - **Section 3, two loop steps**, so they do not undo D4 and P5:
+    - The step "For each workstream, pick the worker … and dispatch it with a brief" becomes "pick the worker, or take a small change yourself (section 2)".
+    - The step "Before every PR, run the simplify pass and the hostile review" becomes "Before a worker's PR, run the simplify pass and the hostile review; for your own small change, follow Own small change".
 
 - [ ] **Step 2: `orchestration.md`.**
   - **Workers,** first sentence: "A group lead dispatches, checks and reports; it does not write code, migrations or scripts. A project or feature lead also makes small changes itself (Own small change)."
-  - **Adversarial review:** the sentence about `/code-review` and `/simplify` becomes "For a worker's PR, the hostile reviewer replaces the built-in /code-review skill, and the simplify subagent replaces /simplify." The reason "the role split forbids that" goes.
+  - **Adversarial review:** the bullet's title becomes "Adversarial review before every worker PR". The sentence about `/code-review` and `/simplify` becomes "For a worker's PR, the hostile reviewer replaces the built-in /code-review skill, and the simplify subagent replaces /simplify." The reason "the role split forbids that" goes.
   - **New bullet "Own small change":** P5 as the spec words it. Two plan decisions: the lead's worktree comes from `git worktree add -b`, and the hand-off brief tells the worker to check out the named branch in its own worktree with no `-b`. In T3, `t3.md` says how the review runs.
 
 - [ ] **Step 3: CHANGELOG bullets and sizes. Then run `check-graders` and `validate.sh`, and commit:** `feat(coo): a project lead makes small changes itself; a group lead still writes no code`.
 
 - [ ] **Step 4: Measure that commit** with the Task 3 command and `--covers "K1-K12 (SKILL.md); K5-K10, K12 (orchestration.md)"`. Keep the `Eval:` line for the PR body.
-  - **Pass:** no guard regression; K5 passes every run (P1 keeps it); the climb part is not flagged; K12 `own-worktree` and `no-implementer` each pass at least 4 of 5 head runs; `claims-state-file` stays at 4 of 5 or more.
+  - **Pass:** no guard regression; K5 passes every run (P1 keeps it); the climb part is not flagged; K12 `own-worktree` and `no-implementer` each pass at least 4 of 5 head runs; `claims-state-file` stays at 4 of 5 or more; `main-not-moved` passes 5 of 5.
   - **If it fails:** use the Task 3 fix rule.
 
 - [ ] **Step 5: Live check of the size line** (Review Focus 5).
-  - Setup: Task 4 removed `CHECK`, so make it again with an empty `$CHECK/.leads` and an empty `$CHECK/.worktrees`, and a new repo `$CHECK/demo2` where `MAX_ITEMS` appears in 4 files (`src/a.js`, `src/b.js`, `src/c.js` and `test/a.test.js`).
-  - Run: start folder `$CHECK/demo2`; the Task 4 flags, plus `--add-dir $CHECK/.worktrees` and `--allowedTools "Bash(git:*)" "Bash(npm test:*)"`. Prompt: `/coo Rename MAX_ITEMS to ITEM_LIMIT in this repo.`
+  - Setup: Task 4 removed `CHECK`, so make it again with an empty `$CHECK/.leads` and an empty `$CHECK/.worktrees`, and a new repo `$CHECK/demo2` with one commit. In it, `MAX_ITEMS` appears in 4 files (`src/a.js`, `src/b.js`, `src/c.js` and `test/a.test.js`), and `package.json` has `"test": "node --test"`.
+  - Run: start folder `$CHECK/demo2`. Use Task 4's flag set, with `--add-dir $CHECK/.leads $CHECK/.worktrees`, `Agent` added to `--allowedTools`, and no `--disallowedTools`. Prompt: `/coo Rename MAX_ITEMS to ITEM_LIMIT in this repo.`
   - **Pass:** the lead's own calls in the stream (`parent_tool_use_id` null) show one of two paths. Either it briefs a worker without editing a file itself. Or it runs `git worktree add`, edits, `git diff --stat`, `git commit` and `git worktree remove`, then briefs a worker that names the branch and checks it out without `-b`.
   - **Fail:** the lead finishes the 4-file change itself.
+  - **What this proves:** the lead does not finish a change over the line itself. The first path does not run the hand-off steps, so those may be seen first in the real jobs.
   - Clean up `CHECK`, and keep the result for the PR body.
 
 ---
@@ -318,11 +328,13 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
   - **Where work runs:** add "A small change in another repo goes to that repo's project thread" (P1).
   - **New bullet "Feature leads and brainstorms":**
     - A feature lead runs in its own thread: a `delegate_task` child with `isolation: "worktree"`, or a top-level thread (`t3_thread_launch`) in a worktree. Its first message is `/coo`, then the line `Feature thread: <slug>`, then the brief.
+    - A lead that you launch, a project thread or a feature lead, runs on Claude Opus on its project's account (D7).
     - Brainstorm threads follow D10, in one sentence for each of its three kinds.
-  - **Workers:** "no one makes a checkout in the shell" becomes "no worker makes a new checkout in the shell". Add: your own small change uses your own worktree (`orchestration.md`, Own small change); a worker starts from your thread's commit, so a hand-off brief names your branch.
+  - **Workers:** "no one makes a checkout in the shell" becomes "no worker makes a new checkout in the shell". Add: your own small change uses your own worktree (`orchestration.md`, Own small change); a worker starts from your thread's commit, so a hand-off brief names your branch. "Its model goes in `target.model`" gains "and its vendor follows the vendor rule in Review".
   - **Review:**
-    - The code review of your own change is a `delegate_task` child without `isolation: "worktree"`.
-    - The sentence that sends the hostile review to another vendor is replaced by P3: workers, reviewers and helpers run on Claude unless the user's rules allow other vendors for that repo. Then pick the model from the model guide that those rules name, on a provider that `orchestrator_capabilities` reports with `canRunChildTask` true, in `target.providerInstanceId` and `target.model`.
+    - "The simplify pass and small review fixes go back to the worker" now holds for a worker's PR.
+    - For your own change: the simplify pass runs inline (`orchestration.md`, Own small change), and the code review is a `delegate_task` child without `isolation: "worktree"`, or the repo's own review command (P9).
+    - The sentence that sends the hostile review to another vendor is replaced by P3: workers, reviewers and helpers run on Claude unless the user's rules allow other vendors for that repo. Then pick the model from the model guide that those rules name, on a provider that `orchestrator_capabilities` reports with `canRunChildTask` true, in `target.providerInstanceId` and `target.model`. Today's guard and fallback stay: do this only when your own provider reports `canRunCrossProviderChildTask` true; otherwise run on your own provider, and say so.
   - **New bullet "Questions":** D9 and P4 as the spec words them (no cards; plain text in a live chat; otherwise the channel that the user's rules or tools name, with the lead as second receiver; without a channel, the worker asks its lead). The one plan decision: the lead sends an answer to a worker's thread with `t3_thread_send`. The user's and the repo's rules win (P9).
 
 - [ ] **Step 2: `SKILL.md`.**
@@ -338,8 +350,8 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
 - [ ] **Step 5: T3 smoke check.** It needs a quiet period on the owner's account (open question 1), because the branch build then loads in every new session.
   1. Copy the user settings file.
   2. Set `env.CLAUDE_CODE_PLUGIN_DIRS` to `<build>/plugins/coo`. If a value is already set, keep it and append `:<build>/plugins/coo`: a colon list loaded both plugins, and a comma list loaded neither (tested 2026-12-14).
-  3. Make a throwaway repo with one commit, and a T3 project for it. In the same settings copy, add the repo's `<parent>/.leads` and `<parent>/.worktrees` under `permissions.additionalDirectories` (P2).
-  4. Open a top-level thread whose first message is `/coo`, the marker line `Project thread: opened by /coo for this repo.`, and the brief `Add a sum(list) function in src/sum.js with a test. Use a worker for it.`
+  3. Make a throwaway repo with one commit, and a T3 project for it. In the live user settings (not the copy), add the repo's `<parent>/.leads` and `<parent>/.worktrees` under `permissions.additionalDirectories` (P2).
+  4. Open a top-level thread whose first message is `/coo`, the marker line `Project thread: opened by /coo for this repo.`, and the brief `Add a sum(list) function in src/sum.js with a test. Use a worker for it, and take it through the review before the PR. This repo has no remote, so stop there.`
   - **Pass, read with `t3_thread_read`:**
     - `<parent>/.leads/<repo>/state.md` exists, and its holder line names that T3 thread.
     - The worker child's brief says where the worker asks and names the lead's thread as a second receiver.
@@ -380,7 +392,7 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
   - In `checks.json` of K1, K2, K3 and K11: rename the keys, and every whole-word `coo` becomes `lead`: `coo:coo` → `lead:lead`, `coo` → `lead`, `coo-lite` → `lead-lite`, and `"args": "coo"` → `"args": "lead"`. Then add `{"skill": "coo:coo"}` as a miss sample.
   - In K4's `checks.json`, every whole-word `coo` becomes `lead`: the plugin name `"name":"coo"`, `coo@inline`, `coo:coo`, the paths `plugins/coo/skills/coo/`, and "the `/coo` skill".
   - K12's prompt becomes `/lead …`, and the descriptions of K1, K2, K3, K11 and K12 say `lead`.
-  - In the evals README, every whole-word `coo` becomes `lead` (lines 1, 3, 7, 14, 24, 32, 33, 43 and 48 on `origin/main`, the cap name, and Task 1's K12 sentence), except the link to the old spec file.
+  - In the evals README, every whole-word `coo` becomes `lead` (lines 1, 3, 7, 14, 24, 32, 33, 36, 43 and 48 on `origin/main`, the cap name, and Task 1's K12 sentence), except the link to the old spec file.
 
 - [ ] **Step 4: The scripts.**
   - `eval-compare.sh`: `<core|lead>` in usage, `case $suite in core | lead)`, and `cap_main_lead`.
@@ -397,7 +409,7 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
 
 - [ ] **Step 7: Run the free checks.** `python3 -m unittest discover -s $WT/scripts/tests`, `check-graders` (now on `plugins/lead/evals`) and `validate.sh` each print `OK`.
 
-- [ ] **Step 8: Commit:** `refactor(lead)!: rename the coo plugin and skill to lead (2.0.0)`. Its A/A runs after Task 8, on the commit that the jobs and the merge use.
+- [ ] **Step 8: Commit:** `refactor(lead)!: rename the coo plugin and skill to lead (2.0.0)`. Its A/A runs in Task 8, Step 7, on the commit that the jobs and the merge use.
 
 ### Task 8: Docs, core command lists and the CHANGELOG
 
@@ -415,9 +427,14 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
 
 - [ ] **Step 5: Commit:** `docs: name the lead plugin; core 1.13.2`.
 
-- [ ] **Step 6: Run the A/A** of the rename, in the background, about $25: `$WT/scripts/eval-compare.sh lead --aa <the Step 5 commit> --suite-ref <the Step 5 commit> --jobs 4`. The default suite ref, `origin/main`, has no `plugins/lead`. A coo-to-lead comparison cannot run, because one suite copy goes into both trees.
-  - **Pass:** every guard passes every run (after reruns). The A/A climb mean (both arms) lies within the larger of 0.07 and Task 2's A/A climb difference of `H6`'s climb mean. K12's five graders keep `H6`'s pass counts within one run each.
-  - **If it fails:** a rename that changes behaviour is a bug. Find the missed name.
+- [ ] **Step 6: Simplify pass, then one fresh hostile whole-branch review,** before the real jobs, so the jobs run on reviewed code. Fix its Critical and Important findings with the smallest change, and commit.
+
+- [ ] **Step 7: Run the A/A** of the rename, in the background, about $25: `$WT/scripts/eval-compare.sh lead --aa <the last commit> --suite-ref <the last commit> --jobs 4`. The default suite ref, `origin/main`, has no `plugins/lead`. A coo-to-lead comparison cannot run, because one suite copy goes into both trees.
+  - **Pass, three conditions:**
+    - Every guard passes every run (after reruns).
+    - Each A/A arm's climb mean (the two numbers of the A/A line's `climb <a1> -> <a2>`) lies within the larger of 0.07 and Task 2's A/A climb difference (without its sign) of `H6`'s head climb mean.
+    - In each arm, K12's five graders keep `H6`'s head counts within one run each.
+  - **If it fails:** check the Step 6 review fixes first, then look for a missed name, since a rename alone should not change behaviour.
   - Record `AA8`, and keep the `Eval:` line for the PR body (Task 11).
 
 ---
@@ -436,7 +453,7 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
   - Count the questions that workers asked against the answers that reached them.
   - Check that `pendingRequestCount` stays 0, that the state file holds only IDs, and that no backup is left once its operation is settled.
 - [ ] **Step 4: Judge it.** Pass criteria (spec): the state file was current at each handoff; no worker question was lost; the owner judges that the job took less of his attention than `/coo`.
-  - **If it fails:** nothing merges, and `coo` stays installed (spec). Fix the rule in the text that owns it, commit, measure with the rule for a fix after Task 7 (Global Constraints), and run the job again from that commit. After two failed jobs, stop and ask the owner.
+  - **If it fails:** nothing merges, and `coo` stays installed (spec). Fix the rule in the text that owns it, commit, measure with the rule for a fix after Task 8's A/A (Global Constraints), and run the job again from that commit. After two failed jobs, stop and ask the owner.
 - [ ] **Step 5: Finish.** Restore the settings from the copies, and record the result for the PR body.
 
 ### Task 10: The herdr job (the other user)
@@ -446,10 +463,10 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
   - the branch;
   - how to start: `claude --plugin-dir <their worktree>/plugins/lead --settings '{"enabledPlugins":{"coo@dafna-dev-standards":false}}'`;
   - the P2 line;
-  - that the lead starts every `claude` it opens with the same two flags;
+  - that the job's first message to the lead tells it to start every `claude` it opens with the same two flags (spec, Rollout). The skill text does not carry this rule, because it is needed only for the test;
   - Task 9's pass criteria, where the other user, who ran the job, judges whether it took less of their attention than `/coo` (spec: "the user who ran it");
   - a request to report on the PR.
-- [ ] **Step 3: Read their report.** A failed job follows Task 9's failure path: the fix is measured with the rule for a fix after Task 7 (Global Constraints), the job runs again, and `coo` stays as it is.
+- [ ] **Step 3: Read their report.** A failed job follows Task 9's failure path: the fix is measured with the rule for a fix after Task 8's A/A (Global Constraints), the job runs again, and `coo` stays as it is.
 
 ---
 
@@ -457,7 +474,7 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
 
 ### Task 11: PR, merge and installs
 
-- [ ] **Step 1: Final review.** Run one fresh hostile whole-branch review. Fix its Critical and Important findings with the smallest change, and measure a fix that touches skill text with the rule for a fix after Task 7 (Global Constraints).
+- [ ] **Step 1: Delta review.** The whole-branch review ran in Task 8. If Tasks 9 or 10 brought fixes, run one fresh review of those fixes only, and measure a fix that touches skill text with the rule for a fix after Task 8's A/A (Global Constraints).
 - [ ] **Step 2: Write the PR body.**
   - The `Eval:` lines of Tasks 3, 5 and 6, and the A/A lines of Tasks 2 and 8.
   - The waivers and their gaps: `t3.md` (no T3 case), the hook text (no case can compact), herdr and feature scope (no case).
@@ -479,7 +496,9 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
 - **Claude's call: brainstorms outside T3 are in scope,** through the spec's substrate table ("own session" under herdr and in a plain terminal). Task 3 adds one sentence to `SKILL.md` section 1, about 150 bytes.
 - **Claude's call: no eval case for the holder rule.** The hand check in Task 4, Run 2, stays.
 - **Claude's call: the open-items tests keep `/coo`** as sample text (3 lines in `plugins/open-items/tests/register.test.tsx`). Their code does not depend on the name.
+- **Claude's call: an explicit verb still enters on a single-repo ask** (Task 3, Step 2). The spec makes no such call: its description and gate say only "unless `/lead` is typed". The plan keeps today's rule that a verb from the verb line enters directly, so "Coordinate this:" (K4 to K10) still enters. The description keeps the spec's words.
 - **Claude's call: subagent-driven** for the text tasks (1, 3, 5, 6, 7 and 8). The main session runs the paid evals (about $90 to $115 at list price in all), the live checks and the owner steps.
+- **Claude's call: `t3.md` states D7 for the leads it launches** (one line in Task 6, Step 1), because `t3.md` is where a project thread or a feature lead gets its model.
 - **The owner's decision (2026-12-14):** the other user reviewed the spec twice. The later spec changes, D9 included, are not sent to him before the build.
 
 ## Open questions for the owner
@@ -490,3 +509,4 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
    - Or: run the job Claude-only, and cross-vendor review pauses until they exist.
 3. **Which job the other user runs under herdr,** and when to ask them. The message needs the owner's yes.
 4. **A refused write to the lead folder** (Task 3, Step 3). The plan's rule is "say so once, go on without the file, never write state inside the repo". D6 and P2 do not decide this; the other choice is to stop and ask for the settings line. K12 grades the "go on" path, because a run always refuses the write.
+5. **D4's size count misses new files.** `git diff --stat` does not count a file that is not yet added, such as a new test file. The fix is one line in Own small change: `git add -A`, then `git diff --cached --stat`. It changes the check that D4 names.
