@@ -41,13 +41,14 @@
   session page links to the state file and does not copy it.
 - SKILL.md, section 2 (role split): a group lead still writes no code;
   a small change goes to the repo's project lead in T3, or to a worker
-  outside T3. A project or feature lead writes a small change itself, in
-  its own worktree, only when its estimate is well under 3 files and 50
-  changed lines in all, tests included; past the line, it hands its
-  branch to a worker. Small changes that can run side by side go to
-  workers. Section 3: a lead may take a small change
-  itself, and the simplify pass and hostile review run before a worker's
-  PR.
+  outside T3. A project or feature lead touches what a group lead
+  touches, and also writes a change itself, in its own worktree, but only
+  when its estimate is well under 3 files and 50 changed lines in all,
+  tests included. It follows Own small change from the start. If the
+  count before the commit is past the line, it hands its branch to a
+  worker. Big work and small changes that can run side by side go to
+  workers. Section 3: a lead may take a small change itself, and the
+  simplify pass and hostile review run before a worker's PR.
 - orchestration.md, Workers: "does not write code" holds for a group
   lead. Adversarial review: now before every worker PR, and the reason
   "the role split forbids that" goes. New bullet "Own small change": the
@@ -61,7 +62,7 @@
 - New hook, `SessionStart` on `compact`: it adds a note that tells a
   lead to load the skill again and read its own file in the lead folder
   before its next step. A session that is not a lead ignores the note.
-- SKILL.md 5089 → 7808 bytes, orchestration.md 5986 → 8859 bytes,
+- SKILL.md 5089 → 7843 bytes, orchestration.md 5986 → 8859 bytes,
   docs/personal-setup.md 4139 → 4853 bytes.
 
 ## core 1.13.1 — shorter RULES.md; the size cap is a character goal
