@@ -21,7 +21,8 @@
   the lead says so once, goes on without the file and never writes state
   inside the repo. Orientation also prints the lead folder and reads the
   state file. New lines: when a project lead opens a feature lead, and
-  outside T3, a brainstorm runs in its own session.
+  outside T3, a big feature's brainstorm runs in its feature lead's
+  session (other kinds: `orchestration.md`, Feature leads).
 - SKILL.md, section 3: a new first step reads the state file at start and
   after each compaction. With no file, the lead makes it with the Write
   tool, holder line first. After a handoff (holder none), it puts its
@@ -113,9 +114,8 @@
   say "(then `coo`)".
 - Final-review fixes, SKILL.md: in T3, a worker's brief also says never
   to ask with a question card. A group lead that catches itself in
-  project code sends the change where the role split says. Outside T3,
-  the brainstorm line names the big-feature case and points to Feature
-  leads for the others. Step 1 names a feature lead's status file.
+  project code sends the change where the role split says. Step 1 names
+  a feature lead's status file.
 - Final-review fixes, orchestration.md: Own small change gives the
   worktree path (`<parent>/.worktrees/<repo>-<branch>`, or the repo's),
   runs the simplify pass before the commit, and keeps the hand-off
@@ -134,7 +134,7 @@
   `orchestration.md` again (and `t3.md` in T3), because after a
   compaction Claude Code attaches SKILL.md again, but not those files.
 - Sizes, before → after: SKILL.md 5089 → 8015 bytes, orchestration.md
-  5986 → 8786 bytes, t3.md 2622 → 4587 bytes, docs/personal-setup.md
+  5986 → 8799 bytes, t3.md 2622 → 4587 bytes, docs/personal-setup.md
   4139 → 4854 bytes.
 
 ## core 1.13.1 — shorter RULES.md; the size cap is a character goal
