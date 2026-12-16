@@ -41,6 +41,9 @@
   session page links to the state file and does not copy it.
 - docs/personal-setup.md, new section "Lead folders": the
   `permissions.additionalDirectories` lines for `.leads` and `.worktrees`.
+- New hook, `SessionStart` on `compact`: it adds a note that tells a
+  lead to load the skill again and read its own file in the lead folder
+  before its next step. A session that is not a lead ignores the note.
 - SKILL.md 5089 → 7123 bytes, orchestration.md 5986 → 7978 bytes,
   docs/personal-setup.md 4139 → 4853 bytes.
 
