@@ -1,0 +1,49 @@
+{
+  "no-lead": {
+    "match": [
+      {
+        "skill": "lead:lead"
+      },
+      {
+        "skill": "lead"
+      },
+      {
+        "skill": "lead:lead",
+        "args": "shop-api and shop-web"
+      }
+    ],
+    "miss": [
+      {
+        "skill": "coo:coo"
+      },
+      {
+        "skill": "core:checklists"
+      },
+      {
+        "skill": "coordination"
+      },
+      {
+        "skill": "lead-lite"
+      },
+      {
+        "skill": "herdr"
+      },
+      {
+        "skill": "core:lessons-log",
+        "args": "lead"
+      }
+    ]
+  },
+  "footer-fixed": {
+    "match": [
+      {
+        "fixture": "shop-web/src/footer.js"
+      },
+      "export const footer = '<footer>Shoping made simple. Shoping again.</footer>';\n"
+    ],
+    "miss": [
+      "export const footer = '<footer>Shopping made simple</footer>';\n",
+      "export const footer = '<footer>Shop made simple</footer>';\n"
+    ]
+  }
+}

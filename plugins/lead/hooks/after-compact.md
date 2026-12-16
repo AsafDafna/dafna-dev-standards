@@ -1,0 +1,1 @@
+If you were working as a lead with the lead skill (project, group or feature scope) before this compaction, load the lead skill again now and read your own file in the lead folder (the skill's section 1) before your next step, because the skill's text may not have survived the compaction. If you were not a lead, ignore this note.
