@@ -1,4 +1,5 @@
 # Eval gate: prompt-bearing paths beyond **/SKILL.md (files that skills read).
 plugins/core/shared/review-fundamentals.md
 plugins/coo/skills/coo/orchestration.md
+plugins/coo/skills/coo/t3.md
 plugins/core/rules/RULES.md

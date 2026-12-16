@@ -57,13 +57,43 @@
   count too), the simplify pass inline and the code review in a fresh
   subagent, and the hand-off: commit, remove the worktree, and brief a
   worker who checks the branch out with no `-b`.
+- t3.md, Review: the vendor rule fails closed. Workers, reviewers and
+  helpers run on Claude unless the user's rules allow other vendors for
+  that repo; then the lead picks from the model guide that those rules
+  name. This replaces the rule that sent every hostile review to another
+  vendor. The `canRunCrossProviderChildTask` guard and the fallback stay.
+  The simplify pass and small fixes go back to the worker for a worker's
+  PR. For the lead's own change, the simplify pass runs inline and the
+  code review is a child without a worktree, or the repo's own review
+  command.
+- t3.md, new bullet "Questions": no question cards, because a card
+  pauses its thread. Plain text in a live chat; otherwise, and always
+  for a worker, the question channel that the user's rules or tools
+  name, with the lead's thread as a second receiver where the channel
+  can. Without a channel, a worker asks its lead, and the lead sends the
+  answer with `t3_thread_send`. The user's and the repo's rules win.
+- t3.md, new bullet "Feature leads and brainstorms": a feature lead runs
+  in its own thread, a `delegate_task` child or a top-level thread, each
+  in a worktree, with `/coo` and the `Feature thread: <slug>` line. A
+  lead that a lead launches runs on Claude Opus on its project's
+  account. Brainstorm threads for a big feature, a small change and a
+  topic across projects.
+- t3.md, Where work runs: a small change in another repo goes to that
+  repo's project thread. Workers: no worker makes a new checkout in the
+  shell; the lead's own change uses its own worktree, and a hand-off
+  brief names the lead's branch. The opening keeps Own small change.
+- SKILL.md, Briefs and reports: in T3, a worker's brief says where it
+  asks and names the lead's thread as the second receiver. Section 1:
+  the feature-lead bullet points to `t3.md` for T3.
+- .claude/eval-targets: `t3.md` joins it. No eval case runs in T3, so a
+  `t3.md` change names that gap.
 - docs/personal-setup.md, new section "Lead folders": the
   `permissions.additionalDirectories` lines for `.leads` and `.worktrees`.
 - New hook, `SessionStart` on `compact`: it adds a note that tells a
   lead to load the skill again and read its own file in the lead folder
   before its next step. A session that is not a lead ignores the note.
-- SKILL.md 5089 → 7843 bytes, orchestration.md 5986 → 8859 bytes,
-  docs/personal-setup.md 4139 → 4853 bytes.
+- SKILL.md 5089 → 8004 bytes, orchestration.md 5986 → 8859 bytes,
+  t3.md 2622 → 4774 bytes, docs/personal-setup.md 4139 → 4853 bytes.
 
 ## core 1.13.1 — shorter RULES.md; the size cap is a character goal
 
