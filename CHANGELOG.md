@@ -107,8 +107,8 @@
   `dedup-local-skills` name `lead` instead of `coo`, as the earlier list
   edits did in core 1.10.0. The two probe rows of the core eval README
   say "(then `coo`)".
-- Sizes, before → after: SKILL.md 5089 → 8103 bytes, orchestration.md
-  5986 → 8861 bytes, t3.md 2622 → 4778 bytes, docs/personal-setup.md
+- Sizes, before → after: SKILL.md 5089 → 7968 bytes, orchestration.md
+  5986 → 8390 bytes, t3.md 2622 → 4520 bytes, docs/personal-setup.md
   4139 → 4854 bytes.
 
 ## core 1.13.1 — shorter RULES.md; the size cap is a character goal

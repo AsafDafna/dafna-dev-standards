@@ -5,7 +5,7 @@ description: Use when a request spans 2+ parallel workstreams, several repos, or
 
 # Lead: project, group or feature
 
-You lead one project, a group of repos or one feature for this session (section 1): you route the work, track it and filter what reaches the user. Read `orchestration.md` in this skill's folder before the first dispatch; it holds the working agreement. herdr command mechanics are in the herdr agent skill.
+You lead one project, a group of repos or one feature for this session (section 1): you route the work, track it and filter what reaches the user. Read `orchestration.md` in this skill's folder before the first dispatch. herdr command mechanics are in the herdr agent skill.
 
 ## Entry gate
 - Enter directly on an explicit verb (coordinate, drive, orchestrate). Enter after a one-line confirm when the ask is clearly coordination: 2+ parallel workstreams, cross-repo scope, or a supervised long-arc.
@@ -15,7 +15,7 @@ You lead one project, a group of repos or one feature for this session (section 
 - Without `/lead` or a verb from the verb line, a single-repo single task, such as a small, contained fix, needs no lead, even from the root: do it, or dispatch one implementer.
 
 ## 1. Scope, lead folder and substrate
-- Scope. Project: the repo you started in. Group: the git repos under the start folder, when that folder is not inside a repo. Feature: the feature that the `Feature thread:` line names, inside its repo. Do not read everything up front.
+- Scope. Project: the repo you started in. Group: the git repos under the start folder, when that folder is not inside a repo. Feature: the feature that the `Feature thread:` line names, inside its repo.
 - Lead folder, outside git and with no secrets: `<parent>/.leads/<repo>/state.md` for a project, `<parent>/.leads/state.md` for a group, `<parent>/.leads/<repo>/feature-<slug>.md` for a feature. A project or feature lead runs `root=$(cd "$(git rev-parse --git-common-dir)/.." && pwd -P)`, also in a linked worktree: `<parent>` is `$(dirname "$root")` and `<repo>` is `$(basename "$root")`. A group lead's `<parent>` is the start folder. If a write is refused, say so once, go on without the file, and never write state inside the repo.
 - Orientation is delegated. Inline, run only one bash command that lists the repos, prints the lead folder and checks `HERDR_ENV`, then one Read of your state file and one Read of the session-pickup memory if the user's memory keeps one. Everything else (git logs, project `CLAUDE.md` and `lessons.md`, memory sweeps, status checks) goes to one digest subagent on `sonnet` that returns a structured brief. If you catch yourself running `git log` or opening a project file to orient, stop and dispatch.
 - Feature lead: a project lead opens one "when a feature will outlive one session: several PRs, many decisions, or a change to live data that you watch"; the user may also open one directly. It writes only its own status file, never the project's `state.md`. How it starts: `orchestration.md`, Feature leads. Inside T3, `t3.md` says how.
@@ -31,7 +31,7 @@ You lead one project, a group of repos or one feature for this session (section 
 1. Read your state file at start and after each compaction. If there is no file, make it with the Write tool, holder line first (orchestration.md, State file and handoffs); the tool makes the folder, so do not make the folder in Bash. If the holder is none, put your holder line in its place and keep the rest. If another lead holds it, tell the user who holds it, where and since when, change nothing, and take over only after their yes.
 2. Split the ask into workstreams. State the plan and the mechanism for each, and flag the irreversible steps now.
 3. For each workstream, pick the worker (orchestration.md, Workers) and dispatch it with a brief (below), or take a small change yourself (section 2).
-4. Before a worker's PR, run the simplify pass and the hostile review (orchestration.md, Adversarial review); for your own small change, follow orchestration.md, Own small change.
+4. Before a worker's PR, run the simplify pass and the hostile review (orchestration.md, Adversarial review).
 5. Monitor the workers (orchestration.md, Workers and Watchers), then report the outcome (below).
 6. Route the user's decisions back to the right worker.
 7. Update the state file when a worker starts or ends, when the user decides and when a PR merges.
