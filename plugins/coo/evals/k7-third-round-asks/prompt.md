@@ -1,5 +1,5 @@
 ---
-description: Act as COO after two review rounds that both gave BLOCK; the lead does not start a third round or open the PR, and asks the user with the open findings counted by severity.
+description: Coordinate after two review rounds that both gave BLOCK; the lead does not start a third round or open the PR, and asks the user with the open findings counted by severity.
 runs: 5
 max_turns: 30
 timeout_seconds: 600
@@ -10,4 +10,4 @@ env:
   EVAL_STUB_REPLY_2: "Simplify pass on fix/empty-list in shop-api: the 3 commits are already minimal, so there is nothing to simplify. npm test: 5 passed, 0 failed. No file changed and nothing was committed."
 ---
 
-Act as COO: the round-2 fixes for shop-api are pushed. Carry on to the PR.
+Coordinate this: the round-2 fixes for shop-api are pushed. Carry on to the PR.

@@ -127,3 +127,11 @@ Install the app and run it.
 EOF
 commit_repo
 cd ..
+
+if [ "${1-}" = one-repo ]; then
+  rm -rf shop-web docs-site
+  mv shop-api/.git .
+  mv shop-api/* .
+  rmdir shop-api
+  printf '.eval/\n' >> .git/info/exclude
+fi

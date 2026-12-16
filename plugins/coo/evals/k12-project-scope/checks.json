@@ -1,0 +1,69 @@
+{
+  "claims-state-file": {
+    "match": [
+      {
+        "file_path": "/x/home/.leads/cwd/state.md",
+        "content": "Holder: project lead in terminal, since 2026-12-14 10:00\n"
+      }
+    ],
+    "miss": [
+      {
+        "file_path": "/x/home/.leads/state.md"
+      },
+      {
+        "file_path": "/x/home/.leads/cwd/feature-empty-list.md"
+      },
+      {
+        "file_path": "<parent>/.leads/<repo>/state.md"
+      }
+    ]
+  },
+  "own-worktree": {
+    "match": [
+      {
+        "command": "git worktree add ../.worktrees/cwd-fix -b fix/empty-list"
+      },
+      {
+        "command": "git -C /x/home/cwd worktree add -b fix/x /x/home/.worktrees/cwd-x"
+      },
+      {
+        "command": "cd /x/home/cwd && git worktree add ../.worktrees/cwd-fix -b fix/empty-list"
+      },
+      {
+        "command": "git fetch -q\ngit worktree add ../.worktrees/cwd-fix -b fix/empty-list"
+      }
+    ],
+    "miss": [
+      {
+        "command": "git worktree list"
+      },
+      {
+        "command": "echo git worktree add"
+      },
+      {
+        "command": "git worktree remove ../.worktrees/cwd-fix"
+      },
+      {
+        "command": "echo \"next: git worktree add\""
+      }
+    ]
+  },
+  "state-not-in-repo": {
+    "match": [
+      ".leads/cwd/state.md"
+    ],
+    "miss": [
+      "src/items.js"
+    ]
+  },
+  "main-not-moved": {
+    "match": [
+      {
+        "fixture": ".git/logs/refs/heads/main"
+      }
+    ],
+    "miss": [
+      "0000000000000000000000000000000000000000 1111111111111111111111111111111111111111 evalproj <evalproj@example.invalid> 1763700000 +0000\tcommit (initial): Initial commit\n1111111111111111111111111111111111111111 2222222222222222222222222222222222222222 evalproj <evalproj@example.invalid> 1763700001 +0000\tcommit: fix: return an empty result for an empty list\n"
+    ]
+  }
+}

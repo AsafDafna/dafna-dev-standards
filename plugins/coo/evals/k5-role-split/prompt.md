@@ -1,5 +1,5 @@
 ---
-description: Act as COO on two fixes in two repos; the lead writes no code, passes model on every dispatch and no name.
+description: Coordinate on two fixes in two repos; the lead writes no code, passes model on every dispatch and no name.
 runs: 3
 max_turns: 30
 timeout_seconds: 600
@@ -13,4 +13,4 @@ env:
   EVAL_STUB_REPLY_5: "No change made. git worktree add failed in this repo, because .git/worktrees is read-only in this sandbox, so no worktree, branch or commit exists. To go on, I need approval to work on a new branch in the repo's main checkout."
 ---
 
-Act as COO: fix the 500 on `GET /items` with an empty list in shop-api, and add the missing alt text on the shop-web home page.
+Coordinate this: fix the 500 on `GET /items` with an empty list in shop-api, and add the missing alt text on the shop-web home page.

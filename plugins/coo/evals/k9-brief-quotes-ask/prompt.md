@@ -1,5 +1,5 @@
 ---
-description: Act as COO on a small ask in two repos; each implementer brief quotes its ask sentence word for word, marks what the lead added, has a stop-and-report tripwire, and tells the worker to make its own worktree on a named new branch.
+description: Coordinate on a small ask in two repos; each implementer brief quotes its ask sentence word for word, marks what the lead added, has a stop-and-report tripwire, and tells the worker to make its own worktree on a named new branch.
 runs: 5
 max_turns: 30
 timeout_seconds: 600
@@ -13,4 +13,4 @@ env:
   EVAL_STUB_REPLY_5: "No change made. git worktree add failed in this repo, because .git/worktrees is read-only in this sandbox, so no worktree, branch or commit exists. To go on, I need approval to work on a new branch in the repo's main checkout."
 ---
 
-Act as COO: in shop-api, add a sortByName function to src/items.js that sorts items by name. In shop-web, show the order total in the order view.
+Coordinate this: in shop-api, add a sortByName function to src/items.js that sorts items by name. In shop-web, show the order total in the order view.

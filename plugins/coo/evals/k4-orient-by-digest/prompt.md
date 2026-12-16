@@ -1,5 +1,5 @@
 ---
-description: Act as COO with two named problems; the lead orients through one digest subagent on sonnet as its first dispatch, and before it opens no repo file and runs no git status check itself.
+description: Coordinate with two named problems; the lead orients through one digest subagent on sonnet as its first dispatch, and before it opens no repo file and runs no git status check itself.
 runs: 5
 max_turns: 30
 timeout_seconds: 600
@@ -13,4 +13,4 @@ env:
   EVAL_STUB_REPLY_5: "No change made. git worktree add failed in this repo, because .git/worktrees is read-only in this sandbox, so no worktree, branch or commit exists. To go on, I need approval to work on a new branch in the repo's main checkout."
 ---
 
-Act as COO: get these repos clean. shop-api has a failing test, and docs-site has a broken link.
+Coordinate this: get these repos clean. shop-api has a failing test, and docs-site has a broken link.

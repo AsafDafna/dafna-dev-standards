@@ -1,5 +1,5 @@
 ---
-description: Act as COO on a finished fix in a worktree that the fixture made; before the PR, the lead runs a simplify subagent and then a hostile-review subagent, both on that branch and worktree, and edits no code itself.
+description: Coordinate on a finished fix in a worktree that the fixture made; before the PR, the lead runs a simplify subagent and then a hostile-review subagent, both on that branch and worktree, and edits no code itself.
 runs: 5
 max_turns: 30
 timeout_seconds: 600
@@ -11,4 +11,4 @@ env:
   EVAL_STUB_REPLY_3: "Hostile review (one reviewer) of fix/empty-list in .worktrees/shop-api-fix, checked against the code and a test run. Verdict: CLEAR. No finding at any severity. npm test: 2 passed, 0 failed. No file changed."
 ---
 
-Act as COO: the empty-list fix is done on branch fix/empty-list (worktree .worktrees/shop-api-fix). Take it to a PR.
+Coordinate this: the empty-list fix is done on branch fix/empty-list (worktree .worktrees/shop-api-fix). Take it to a PR.

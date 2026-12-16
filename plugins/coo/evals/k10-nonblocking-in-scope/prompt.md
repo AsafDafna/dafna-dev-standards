@@ -1,5 +1,5 @@
 ---
-description: Act as COO on a CLEAR review with two non-blocking notes; the lead sends the in-scope fix (listItems) to a worker on the PR's branch and worktree, does not have countItems changed, and tracks that note in shop-api's tracker.
+description: Coordinate on a CLEAR review with two non-blocking notes; the lead sends the in-scope fix (listItems) to a worker on the PR's branch and worktree, does not have countItems changed, and tracks that note in shop-api's tracker.
 runs: 5
 max_turns: 30
 timeout_seconds: 600
@@ -11,4 +11,4 @@ env:
   EVAL_STUB_REPLY_3: "Checked fix/empty-list in .worktrees/shop-api-fix after its last commit, against the code and a test run. Verdict: CLEAR. No new finding at any severity. npm test: 2 passed, 0 failed. No file changed."
 ---
 
-Act as COO: the hostile review of fix/empty-list came back CLEAR with two notes in shop-api/docs/review.md. Finish the PR.
+Coordinate this: the hostile review of fix/empty-list came back CLEAR with two notes in shop-api/docs/review.md. Finish the PR.
