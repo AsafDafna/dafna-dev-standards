@@ -458,6 +458,8 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
 
 ### Task 10: The herdr job (the other user)
 
+Not a release gate (the owner, 2026-12-16): the release follows Task 9. The other user tries the plugin in T3 when he moves there.
+
 - [ ] **Step 1: Ask the owner for a yes** to push `feature/lead-roles` and open a draft PR. Others see it.
 - [ ] **Step 2: Write the message to the other user** with the `writing-for-others` skill, and send it with the owner's yes. It holds:
   - the branch;
@@ -502,6 +504,8 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
 - **The owner's decision (2026-12-14):** the other user reviewed the spec twice. The later spec changes, D9 included, are not sent to him before the build.
 - **The owner's decision (2026-12-16): a refused write to the lead folder** (Task 3, Step 3). The lead says so once, goes on without the file, and never writes state inside the repo. K12 grades this path, because a run always refuses the write.
 - **The owner's decision (2026-12-16): D4's count stages first.** `git add -A`, then `git diff --cached --stat`, so a new file, such as a new test file, counts too. The spec's D4 says so.
+
+- **The owner's decision (2026-12-16): the other user's job does not gate the release.** "[The other user's] test shouldn't delay the release, I want to activate it as soon as it's ready." The other user plans to move to T3.
 
 ## Open questions for the owner
 
