@@ -71,8 +71,13 @@
   pauses its thread. Plain text in a live chat; otherwise, and always
   for a worker, the question channel that the user's rules or tools
   name, with the lead's thread as a second receiver where the channel
-  can. Without a channel, a worker asks its lead, and the lead sends the
-  answer with `t3_thread_send`. The user's and the repo's rules win.
+  can. The lead finds the channel at start (the user's rules, or a tool
+  server that says to ask the user through it, such as an `ask_owner`
+  tool), and each worker brief carries one literal question line: ask
+  with that tool and copy the lead's thread, or, only without a channel,
+  end the report with the question; the lead then sends the answer with
+  `t3_thread_send`. The user's and the repo's rules win. No eval case
+  runs in T3, so the T3 practice run is this rule's test.
 - t3.md, new bullet "Feature leads and brainstorms": a feature lead runs
   in its own thread, a `delegate_task` child or a top-level thread, each
   in a worktree, with `/lead` and the `Feature thread: <slug>` line. A
@@ -84,7 +89,7 @@
   shell, a new-work brief renames the branch that T3 made, and a
   hand-off brief names the lead's branch. New bullet "Your thread": the
   lead reads its own thread id and title, names the title in its holder
-  line and gives the id in each worker's brief for questions. The lead's own
+  line, and finds the question channel. The lead's own
   worktree comes from orchestration.md, Own small change, which the
   opening keeps.
 - SKILL.md, Briefs and reports: in T3, a worker's brief says where it
@@ -137,7 +142,7 @@
   `orchestration.md` again (and `t3.md` in T3), because after a
   compaction Claude Code attaches SKILL.md again, but not those files.
 - Sizes, before → after: SKILL.md 5089 → 8015 bytes, orchestration.md
-  5986 → 8799 bytes, t3.md 2622 → 4935 bytes, docs/personal-setup.md
+  5986 → 8799 bytes, t3.md 2622 → 5255 bytes, docs/personal-setup.md
   4139 → 4854 bytes.
 
 ## core 1.13.1 — shorter RULES.md; the size cap is a character goal
