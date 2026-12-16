@@ -1,16 +1,16 @@
 # Changelog
 
-## lead 2.0.0 — coo becomes lead: project, group and feature scope
+## lead 2.0.0, core 1.13.2 — coo becomes lead: project, group and feature scope
 
 - SKILL.md, description: the scope is now "repo, group or feature", and
-  a one-repo single task loads the skill only when `/coo` is typed. "act
+  a one-repo single task loads the skill only when `/lead` is typed. "act
   as COO" leaves the verbs, so the description stays under 300
   characters (299 → 294).
 - SKILL.md, first line: the lead of one project, a group of repos or one
   feature routes the work, tracks it and filters what reaches the user.
-- SKILL.md, Entry gate: a typed `/coo` always enters. Only a first
+- SKILL.md, Entry gate: a typed `/lead` always enters. Only a first
   message with the line `Feature thread: <slug>` enters at feature
-  scope. An explicit verb still enters directly. Without `/coo` or a
+  scope. An explicit verb still enters directly. Without `/lead` or a
   verb, a single-repo single task, such as a small, contained fix, gets
   no lead.
 - SKILL.md, section 1, now "Scope, lead folder and substrate": the three
@@ -36,7 +36,7 @@
   status file, IDs only, backups and when to delete them, when to hand
   off, and when a feature or group file is deleted. New bullet "Feature
   leads": outside T3, a feature lead is its own session (a herdr pane or
-  tab, or a new terminal session), and its first message is `/coo`, the
+  tab, or a new terminal session), and its first message is `/lead`, the
   `Feature thread: <slug>` line and the brief. Open-item hand-off: the
   session page links to the state file and does not copy it.
 - SKILL.md, section 2 (role split): a group lead still writes no code;
@@ -74,7 +74,7 @@
   answer with `t3_thread_send`. The user's and the repo's rules win.
 - t3.md, new bullet "Feature leads and brainstorms": a feature lead runs
   in its own thread, a `delegate_task` child or a top-level thread, each
-  in a worktree, with `/coo` and the `Feature thread: <slug>` line. A
+  in a worktree, with `/lead` and the `Feature thread: <slug>` line. A
   lead that a lead launches runs on Claude Opus on its project's
   account. Brainstorm threads for a big feature, a small change and a
   topic across projects.
@@ -92,8 +92,24 @@
 - New hook, `SessionStart` on `compact`: it adds a note that tells a
   lead to load the skill again and read its own file in the lead folder
   before its next step. A session that is not a lead ignores the note.
-- SKILL.md 5089 → 8004 bytes, orchestration.md 5986 → 8859 bytes,
-  t3.md 2622 → 4774 bytes, docs/personal-setup.md 4139 → 4853 bytes.
+- Rename: `plugins/coo` becomes `plugins/lead` and `skills/coo` becomes
+  `skills/lead`. `plugin.json` goes from 1.0.12 to 2.0.0, with the new
+  name and the marketplace entry. The skill frontmatter name is `lead`,
+  the command is `/lead`, and the eval suites and graders use the new
+  name. The thread marker is now `Project thread: opened by /lead for
+  this repo.`; for one version the old line `opened by /coo` still
+  counts.
+- Install note: `lead` replaced `coo`. After the update that brings it,
+  run `/plugin install lead@dafna-dev-standards` on each account; `coo`
+  no longer loads. README, CONTRIBUTING and `docs/personal-setup.md` use
+  the new name.
+- core 1.13.2: the command lists in `bootstrap-repo` and
+  `dedup-local-skills` name `lead` instead of `coo`, as the earlier list
+  edits did in core 1.10.0. The two probe rows of the core eval README
+  say "(then `coo`)".
+- Sizes, before → after: SKILL.md 5089 → 8103 bytes, orchestration.md
+  5986 → 8861 bytes, t3.md 2622 → 4778 bytes, docs/personal-setup.md
+  4139 → 4854 bytes.
 
 ## core 1.13.1 — shorter RULES.md; the size cap is a character goal
 

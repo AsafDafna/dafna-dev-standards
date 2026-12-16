@@ -8,7 +8,7 @@ copy-paste config — adapt it to your own preferences.
 ## First-time install
 
 The install sequence itself (adding the marketplace from GitHub,
-installing `core` and `coo`, and confirming the
+installing `core` and `lead`, and confirming the
 `[dafna-core rules v1.0.0]` marker appears in a fresh session) lives in
 README.md — see **Install** and **For Claude sessions: bootstrap
 checklist**. Everything below is the personal layer that sits *around*

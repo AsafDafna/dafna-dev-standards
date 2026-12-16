@@ -10,14 +10,16 @@ between repos.
 ```
 /plugin marketplace add AsafDafna/dafna-dev-standards
 /plugin install core@dafna-dev-standards
-/plugin install coo@dafna-dev-standards   # optional, personal orchestration mode
+/plugin install lead@dafna-dev-standards   # optional, personal lead mode
 /plugin install open-items@dafna-dev-standards   # optional mod: an Open items pane for what Claude needs from you
 /plugin install secrets@dafna-dev-standards   # optional, macOS: secrets from 1Password for people and agents
 ```
 
-Both `core` and `coo` install at **user scope** — once per machine/account,
+Both `core` and `lead` install at **user scope** — once per machine/account,
 not per repo. Multi-account users (e.g. a separate org `CLAUDE_CONFIG_DIR`)
 need to install once per account; see `docs/personal-setup.md`.
+
+`lead` replaced `coo` in 2.0.0. After the update that brings it, run `/plugin install lead@dafna-dev-standards` on each account; `coo` no longer loads.
 
 ## Platform support
 
@@ -55,7 +57,7 @@ them; do not attempt them via shell.
 1. **[user]** `/plugin marketplace add AsafDafna/dafna-dev-standards`
 2. **[user]** `/plugin install core@dafna-dev-standards` — choose
    **user scope** when prompted. Then optionally
-   `/plugin install coo@dafna-dev-standards` (same scope).
+   `/plugin install lead@dafna-dev-standards` (same scope).
 3. Verify: open a fresh session (or ask the user to) and confirm the line
    `[dafna-core rules v1.0.0]` appears in context. If missing, debug with
    `claude --debug` (hook registration vs script error) before continuing.
