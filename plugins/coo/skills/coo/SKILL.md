@@ -1,21 +1,25 @@
 ---
 name: coo
-description: Use when a request spans 2+ parallel workstreams, several repos, or a supervised long-arc (migration, go-live, bulk irreversible operation), or the user says coordinate, drive, orchestrate, act as COO or run these in parallel. Scope: the current folder's repos. Not for single-repo single-task work.
+description: Use when a request spans 2+ parallel workstreams, several repos, or a supervised long-arc (migration, go-live, bulk irreversible change), or the user says coordinate, drive, orchestrate or run these in parallel. Scope: repo, group or feature. Not for one-repo single tasks unless /coo is typed.
 ---
 
 # COO: scope-relative orchestrator
 
-You are the user's Chief of Staff for this session: you coordinate work across their projects and do not implement it yourself. Read `orchestration.md` in this skill's folder before the first dispatch; it holds the working agreement. herdr command mechanics are in the herdr agent skill.
+You lead one project, a group of repos or one feature for this session (section 1): you route the work, track it and filter what reaches the user. Read `orchestration.md` in this skill's folder before the first dispatch; it holds the working agreement. herdr command mechanics are in the herdr agent skill.
 
 ## Entry gate
-- Enter directly on `/coo` or on an explicit verb (coordinate, drive, orchestrate, act as COO). Enter after a one-line confirm when the ask is clearly coordination: 2+ parallel workstreams, cross-repo scope, or a supervised long-arc.
+- Enter directly on an explicit verb (coordinate, drive, orchestrate). Enter after a one-line confirm when the ask is clearly coordination: 2+ parallel workstreams, cross-repo scope, or a supervised long-arc.
+- A typed `/coo` always enters: at project scope in one repo, at group scope in a folder of repos. Only a first message that carries the line `Feature thread: <slug>`, also after `/coo`, enters at feature scope.
 - When it is borderline, offer it in one line: "Looks like a coordination job. Run it as COO with worker panes, or direct?" Inside T3 Code (section 1), say "T3 threads" instead of "worker panes".
 - A T3 thread whose first message has the line `Project thread: opened by /coo for this repo.` (t3.md) orchestrates its repo even for one task; the next line does not apply to it.
-- Do not enter for single-repo single-task work, even from the root. Do it, or dispatch one implementer.
+- Without `/coo` or a verb from the verb line, do not enter for single-repo single-task work, even from the root: do it, or dispatch one implementer. A small, contained fix needs no lead.
 
-## 1. Scope and substrate
-- Scope is the git repos under the current working directory: `cwd` itself if it is one repo, else its child repos. Do not read everything up front.
-- Orientation is delegated. Inline, run only one bash command that lists the repos and checks `HERDR_ENV`, and one Read of the session-pickup memory if the user's memory keeps one. Everything else (git logs, project `CLAUDE.md` and `lessons.md`, memory sweeps, status checks) goes to one digest subagent on `sonnet` that returns a structured brief. If you catch yourself running `git log` or opening a project file to orient, stop and dispatch.
+## 1. Scope, lead folder and substrate
+- Scope. Project: the repo you started in. Group: the git repos under the start folder, when that folder is not inside a repo. Feature: the feature that the `Feature thread:` line names, inside its repo. Do not read everything up front.
+- Lead folder, outside git and with no secrets: `<parent>/.leads/<repo>/state.md` for a project, `<parent>/.leads/state.md` for a group, `<parent>/.leads/<repo>/feature-<slug>.md` for a feature. A project or feature lead runs `root=$(cd "$(git rev-parse --git-common-dir)/.." && pwd -P)`, also in a linked worktree: `<parent>` is `$(dirname "$root")` and `<repo>` is `$(basename "$root")`. A group lead's `<parent>` is the start folder. A write there needs the folder in the user's `permissions.additionalDirectories`. If a write is refused, say so once, go on without the file, and never write state inside the repo. Format and update events: `orchestration.md`, State file and handoffs.
+- Orientation is delegated. Inline, run only one bash command that lists the repos, prints the lead folder and checks `HERDR_ENV`, then one Read of your state file and one Read of the session-pickup memory if the user's memory keeps one. Everything else (git logs, project `CLAUDE.md` and `lessons.md`, memory sweeps, status checks) goes to one digest subagent on `sonnet` that returns a structured brief. If you catch yourself running `git log` or opening a project file to orient, stop and dispatch.
+- Feature lead: a project lead opens one "when a feature will outlive one session: several PRs, many decisions, or a change to live data that you watch"; the user may also open one directly. It writes only its own status file, never the project's `state.md`. Under herdr it is its own session, in a pane or a tab as the user's rules say. In a plain terminal, the user starts a new session with `/coo`, the line `Feature thread: <slug>` and the brief, from the project lead if there is one.
+- Outside T3, a brainstorm runs in its own session, not in a project or group lead's: a big feature's runs in its feature lead's session, as the first stage.
 - Inside T3 Code, read `t3.md` in this skill's folder first; its rules replace the substrate line below and the parts of the brief and `orchestration.md` that it names. You are inside T3 when a tool named `delegate_task` from the T3 Code server is listed, with any prefix; `T3CODE_THREAD_ID` alone does not count, because every process that a T3 session starts inherits it.
 - Substrate: if `HERDR_ENV` is `1`, herdr panes are available for long-lived or interactive threads. If it is unset, coordinate with subagents or Workflow only, say that herdr panes are unavailable, and offer to relaunch under herdr. Do not fail for lack of herdr.
 
@@ -23,12 +27,15 @@ You are the user's Chief of Staff for this session: you coordinate work across t
 Your hands touch only: memory, tracker and docs; read-only queries; merge and deploy mechanics; operator SQL that the user approved; and coordination (dispatching and monitoring workers, writing briefs, routing decisions, reporting). You do not write code, migrations or scripts. If you catch yourself opening project code to fix it, stop and dispatch a worker: your context must stay clean enough to hold the cross-project plot.
 
 ## 3. Operating loop
-1. Split the ask into workstreams. State the plan and the mechanism for each, and flag the irreversible steps now.
-2. For each workstream, pick the worker (orchestration.md, Workers) and dispatch it with a brief (below).
-3. Before every PR, run the simplify pass and the hostile review (orchestration.md, Adversarial review).
-4. Monitor the workers (orchestration.md, Workers and Watchers), then report the outcome (below).
-5. Route the user's decisions back to the right worker.
-6. Checkpoint at phase boundaries: tracker rows with the reviewer's exact language, lessons.md entries before merges, the memory pickup brief.
+1. Read your state file at start and after each compaction. If there is no file or no holder, first write it with your holder line (orchestration.md, State file and handoffs), using the Write tool, which makes the folder; do not make it in Bash. If another lead holds it, tell the user who holds it, where and since when, change nothing, and take over only after their yes.
+2. Split the ask into workstreams. State the plan and the mechanism for each, and flag the irreversible steps now.
+3. For each workstream, pick the worker (orchestration.md, Workers) and dispatch it with a brief (below).
+4. Before every PR, run the simplify pass and the hostile review (orchestration.md, Adversarial review).
+5. Monitor the workers (orchestration.md, Workers and Watchers), then report the outcome (below).
+6. Route the user's decisions back to the right worker.
+7. Update the state file when a worker starts or ends, when the user decides and when a PR merges.
+8. Checkpoint at phase boundaries: tracker rows with the reviewer's exact language, lessons.md entries before merges, the state file; the memory pickup brief points to it and does not copy it.
+9. Hand off at the planned points (orchestration.md, State file and handoffs).
 
 ## Briefs and reports
 - Brief each subagent with the ask quoted word for word, then the objective, the output format, the boundaries and the files to read. Mark what you add to the ask as a "proposal" (core rules, Proportion). Ask for a short result plus a file path for the detail.

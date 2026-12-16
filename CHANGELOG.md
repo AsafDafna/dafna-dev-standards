@@ -1,5 +1,45 @@
 # Changelog
 
+## lead 2.0.0 — coo becomes lead: project, group and feature scope
+
+- SKILL.md, description: the scope is now "repo, group or feature", and
+  a one-repo single task loads the skill only when `/coo` is typed. "act
+  as COO" leaves the verbs, so the description stays under 300
+  characters (299 → 294).
+- SKILL.md, first line: the lead of one project, a group of repos or one
+  feature routes the work, tracks it and filters what reaches the user.
+- SKILL.md, Entry gate: a typed `/coo` always enters, at project scope in
+  one repo and at group scope in a folder of repos. Only a first message
+  with the line `Feature thread: <slug>` enters at feature scope. An
+  explicit verb still enters directly. Without `/coo` or a verb, a
+  single-repo single task gets no lead.
+- SKILL.md, section 1, now "Scope, lead folder and substrate": the three
+  scopes, and the lead folder (`<parent>/.leads/<repo>/state.md`,
+  `<parent>/.leads/state.md`, `<parent>/.leads/<repo>/feature-<slug>.md`),
+  found from the main checkout, also from a linked worktree. The folder
+  stays outside git and holds no secrets. If a write there is refused,
+  the lead says so once, goes on without the file and never writes state
+  inside the repo. Orientation also prints the lead folder and reads the
+  state file. New lines: when a project lead opens a feature lead, and
+  where it runs outside T3; outside T3, a brainstorm runs in its own
+  session.
+- SKILL.md, section 3: a new first step reads the state file at start and
+  after each compaction. With no file or no holder, the lead first writes
+  its holder line with the Write tool. If another lead holds the file,
+  the lead tells the user and waits for a yes. New steps: update the file
+  at its events, and hand off at the planned points. The checkpoint step
+  names the state file; the memory pickup brief points to it.
+- orchestration.md, new bullet "State file and handoffs": the holder
+  line, the `## Workers`, `## Decisions` and `## Next` sections, the
+  feature lead's status file, IDs only, backups and when to delete them,
+  the update events, when to hand off, and when a feature or group file
+  is deleted. Open-item hand-off: the session page links to the state
+  file and does not copy it.
+- docs/personal-setup.md, new section "Lead folders": the
+  `permissions.additionalDirectories` lines for `.leads` and `.worktrees`.
+- SKILL.md 5089 → 7470 bytes, orchestration.md 5986 → 7638 bytes,
+  docs/personal-setup.md 4139 → 4853 bytes.
+
 ## core 1.13.1 — shorter RULES.md; the size cap is a character goal
 
 - RULES.md: a shorter title. In Workflow, shorter wording for "other

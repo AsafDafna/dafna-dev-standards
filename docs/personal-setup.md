@@ -47,6 +47,30 @@ account), install this marketplace and the plugins you want once **per
 account** — an install in one `CLAUDE_CONFIG_DIR` does not carry over to
 another.
 
+## Lead folders
+
+The `lead` skill writes its state files to `<folder of repos>/.leads/`
+and its worktrees to `<folder of repos>/.worktrees/`. Both sit outside
+the repo. List both as absolute paths under
+`permissions.additionalDirectories` in your user settings, once on each
+account:
+
+```json
+{
+  "permissions": {
+    "additionalDirectories": [
+      "/path/to/<folder of repos>/.leads",
+      "/path/to/<folder of repos>/.worktrees"
+    ]
+  }
+}
+```
+
+Without these lines, the default and accept-edits permission modes ask
+you at every write there. Auto mode and full access do not ask. Put the
+lines in your user settings, not in a repo's: in a test on 2026-12-06,
+the same line in a repo's settings was ignored.
+
 ## Windows: where things must live
 
 Run Claude Code **inside WSL2**, not native Windows — `core`'s
