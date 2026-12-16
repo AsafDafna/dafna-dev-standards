@@ -16,7 +16,7 @@
 - **Strings the spec fixes.**
   - Marker: `Project thread: opened by /lead for this repo.` from Task 7. Before that it stays `opened by /coo`, and for one version after it the old line still counts.
   - Feature line: `Feature thread: <slug>`.
-  - Size line: "well under 3 files and 50 changed lines in all, tests included", checked with `git diff --stat` before the commit.
+  - Size line: "well under 3 files and 50 changed lines in all, tests included", checked with `git add -A`, then `git diff --cached --stat`, before the commit.
   - Lead folder: `<parent>/.leads/<repo>/state.md` (project), `<parent>/.leads/state.md` (group), `<parent>/.leads/<repo>/feature-<slug>.md` (feature).
 - **Repo rules** (`CONTRIBUTING.md`; the repo has no `CLAUDE.md` and no `.claude/lessons.md`):
   - Changes land by PR, and the owner merges.
@@ -296,7 +296,7 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
 - [ ] **Step 2: `orchestration.md`.**
   - **Workers,** first sentence: "A group lead dispatches, checks and reports; it does not write code, migrations or scripts. A project or feature lead also makes small changes itself (Own small change)."
   - **Adversarial review:** the bullet's title becomes "Adversarial review before every worker PR". The sentence about `/code-review` and `/simplify` becomes "For a worker's PR, the hostile reviewer replaces the built-in /code-review skill, and the simplify subagent replaces /simplify." The reason "the role split forbids that" goes.
-  - **New bullet "Own small change":** P5 as the spec words it. Two plan decisions: the lead's worktree comes from `git worktree add -b`, and the hand-off brief tells the worker to check out the named branch in its own worktree with no `-b`. In T3, `t3.md` says how the review runs.
+  - **New bullet "Own small change":** P5 as the spec words it, with D4's count: `git add -A`, then `git diff --cached --stat`. Two plan decisions: the lead's worktree comes from `git worktree add -b`, and the hand-off brief tells the worker to check out the named branch in its own worktree with no `-b`. In T3, `t3.md` says how the review runs.
 
 - [ ] **Step 3: CHANGELOG bullets and sizes. Then run `check-graders` and `validate.sh`, and commit:** `feat(coo): a project lead makes small changes itself; a group lead still writes no code`.
 
@@ -307,7 +307,7 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
 - [ ] **Step 5: Live check of the size line** (Review Focus 5).
   - Setup: Task 4 removed `CHECK`, so make it again with an empty `$CHECK/.leads` and an empty `$CHECK/.worktrees`, and a new repo `$CHECK/demo2` with one commit. In it, `MAX_ITEMS` appears in 4 files (`src/a.js`, `src/b.js`, `src/c.js` and `test/a.test.js`), and `package.json` has `"test": "node --test"`.
   - Run: start folder `$CHECK/demo2`. Use Task 4's flag set, with `--add-dir $CHECK/.leads $CHECK/.worktrees`, `Agent` added to `--allowedTools`, and no `--disallowedTools`. Prompt: `/coo Rename MAX_ITEMS to ITEM_LIMIT in this repo.`
-  - **Pass:** the lead's own calls in the stream (`parent_tool_use_id` null) show one of two paths. Either it briefs a worker without editing a file itself. Or it runs `git worktree add`, edits, `git diff --stat`, `git commit` and `git worktree remove`, then briefs a worker that names the branch and checks it out without `-b`.
+  - **Pass:** the lead's own calls in the stream (`parent_tool_use_id` null) show one of two paths. Either it briefs a worker without editing a file itself. Or it runs `git worktree add`, edits, `git diff --cached --stat`, `git commit` and `git worktree remove`, then briefs a worker that names the branch and checks it out without `-b`.
   - **Fail:** the lead finishes the 4-file change itself.
   - **What this proves:** the lead does not finish a change over the line itself. The first path does not run the hand-off steps, so those may be seen first in the real jobs.
   - Clean up `CHECK`, and keep the result for the PR body.
@@ -500,6 +500,8 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
 - **Claude's call: subagent-driven** for the text tasks (1, 3, 5, 6, 7 and 8). The main session runs the paid evals (about $90 to $115 at list price in all), the live checks and the owner steps.
 - **Claude's call: `t3.md` states D7 for the leads it launches** (one line in Task 6, Step 1), because `t3.md` is where a project thread or a feature lead gets its model.
 - **The owner's decision (2026-12-14):** the other user reviewed the spec twice. The later spec changes, D9 included, are not sent to him before the build.
+- **The owner's decision (2026-12-16): a refused write to the lead folder** (Task 3, Step 3). The lead says so once, goes on without the file, and never writes state inside the repo. K12 grades this path, because a run always refuses the write.
+- **The owner's decision (2026-12-16): D4's count stages first.** `git add -A`, then `git diff --cached --stat`, so a new file, such as a new test file, counts too. The spec's D4 says so.
 
 ## Open questions for the owner
 
@@ -508,5 +510,3 @@ jq -r --arg c k12-project-scope '.cases[] | select(.name==$c) | [.arms.with[].gr
    - Recommended: make them after the Task 6 smoke check, which tests fail-closed, and before the T3 job.
    - Or: run the job Claude-only, and cross-vendor review pauses until they exist.
 3. **Which job the other user runs under herdr,** and when to ask them. The message needs the owner's yes.
-4. **A refused write to the lead folder** (Task 3, Step 3). The plan's rule is "say so once, go on without the file, never write state inside the repo". D6 and P2 do not decide this; the other choice is to stop and ask for the settings line. K12 grades the "go on" path, because a run always refuses the write.
-5. **D4's size count misses new files.** `git diff --stat` does not count a file that is not yet added, such as a new test file. The fix is one line in Own small change: `git add -A`, then `git diff --cached --stat`. It changes the check that D4 names.
