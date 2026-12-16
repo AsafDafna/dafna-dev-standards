@@ -19,7 +19,13 @@ Both `core` and `lead` install at **user scope** — once per machine/account,
 not per repo. Multi-account users (e.g. a separate org `CLAUDE_CONFIG_DIR`)
 need to install once per account; see `docs/personal-setup.md`.
 
-`lead` replaced `coo` in 2.0.0. After the update that brings it, run `/plugin install lead@dafna-dev-standards` on each account; `coo` no longer loads.
+`lead` replaced `coo` in 2.0.0. On each account, the same day:
+
+1. `/plugin marketplace update dafna-dev-standards`
+2. `/plugin install lead@dafna-dev-standards`
+3. Remove the `coo` entry from `enabledPlugins` in your user settings.
+4. Add the lines from "Lead folders" in `docs/personal-setup.md`.
+5. Change your own rules that name `/coo` to `/lead`.
 
 ## Platform support
 
