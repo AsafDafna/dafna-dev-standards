@@ -81,7 +81,10 @@
   topic across projects.
 - t3.md, Where work runs: a small change in another repo goes to that
   repo's project thread. Workers: no worker makes a new checkout in the
-  shell, and a hand-off brief names the lead's branch. The lead's own
+  shell, a new-work brief renames the branch that T3 made, and a
+  hand-off brief names the lead's branch. New bullet "Your thread": the
+  lead reads its own thread id and title, names the title in its holder
+  line and gives the id in each worker's brief for questions. The lead's own
   worktree comes from orchestration.md, Own small change, which the
   opening keeps.
 - SKILL.md, Briefs and reports: in T3, a worker's brief says where it
@@ -134,7 +137,7 @@
   `orchestration.md` again (and `t3.md` in T3), because after a
   compaction Claude Code attaches SKILL.md again, but not those files.
 - Sizes, before → after: SKILL.md 5089 → 8015 bytes, orchestration.md
-  5986 → 8799 bytes, t3.md 2622 → 4587 bytes, docs/personal-setup.md
+  5986 → 8799 bytes, t3.md 2622 → 4935 bytes, docs/personal-setup.md
   4139 → 4854 bytes.
 
 ## core 1.13.1 — shorter RULES.md; the size cap is a character goal
