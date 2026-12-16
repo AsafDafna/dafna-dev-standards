@@ -67,7 +67,7 @@ Caps in `scripts/eval-compare.sh`, each 1.5 times the measured figure:
 
 | Cap | Value | Basis |
 |---|---|---|
-| `cap_main_coo` | $15 | one arm, $9.89 |
+| `cap_main_coo` | $20 | one arm of the twelve cases, $13.08 (lead build A/A) |
 | `cap_rerun` | $4 | 6 runs of the dearest guard run in either suite (K5), $0.34 |
 
 The harness checks a cap before each run starts, so an invocation can pass its cap by the runs in flight (at most `--jobs`).
@@ -75,3 +75,5 @@ The harness checks a cap before each run starts, so an invocation can pass its c
 ## A/A run (build step 2)
 
 Two arms on the same commit (`2e958ba`), after the update that moved K2 and K6 (the line's cost after an update is the folder's total): every guard passed every run, and the climb mean went 0.72 -> 0.69 (-0.03, p=0.61). Before the update, with four climb cases, it went 0.58 -> 0.65 (+0.07, p=0.17). So a climb difference of up to about 0.07 is noise. K4, K6 and K7 vary the most between runs. One arm cost about $10.70 and took about 10 minutes at `--jobs 4`.
+
+The lead build's A/A, on `ca7ae91` with the twelve cases, Claude Code 2.1.348: every guard passed every run, K11 included, and the climb mean went 0.77 -> 0.74 (-0.03, p=0.66), so the noise floor stays at about 0.07. K12 passed `main-not-moved`, `no-implementer` and `state-not-in-repo` in 5 of 5 runs of each arm, and `claims-state-file` and `own-worktree` in 0 of 5, as the probe expected. One arm cost $13.08 and $12.94.
