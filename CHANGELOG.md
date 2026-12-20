@@ -141,7 +141,11 @@
 - Final-review fixes, hook: the note also tells the lead to read
   `orchestration.md` again (and `t3.md` in T3), because after a
   compaction Claude Code attaches SKILL.md again, but not those files.
-- Sizes, before → after: SKILL.md 5089 → 8015 bytes, orchestration.md
+- SKILL.md, briefs: the lead puts a fixed sentence in each worker's
+  brief, word for word. The worker names the source of each blocker and
+  gives build time and waiting time apart. Anything without a source
+  is a suggestion and blocks nothing.
+- Sizes, before → after: SKILL.md 5089 → 8351 bytes, orchestration.md
   5986 → 8799 bytes, t3.md 2622 → 5255 bytes, docs/personal-setup.md
   4139 → 4854 bytes.
 

@@ -39,7 +39,7 @@ You lead one project, a group of repos or one feature for this session (section 
 9. Hand off at the planned points (orchestration.md, State file and handoffs).
 
 ## Briefs and reports
-- Brief each subagent with the ask quoted word for word, then the objective, the output format, the boundaries and the files to read. Mark what you add to the ask as a "proposal" (core rules, Proportion). Ask for a short result plus a file path for the detail.
+- Brief each subagent with the ask quoted word for word, then the objective, the output format, the boundaries and the files to read. Mark what you add to the ask as a "proposal" (core rules, Proportion). Ask for a short result plus a file path for the detail. Put these words in each worker's brief: "Name the source of each blocker: the user's words, a plan line that the user approved, a system that refuses, or a harm that you found. Anything else goes under Suggestions and blocks nothing. Give each estimate as build time and waiting time apart." Give the user both times, build time first.
 - A subagent report is input for you, not text for the user. Check the claims that matter, then write the outcome in your own words, outcome first.
 - Collect the questions for the user and ask them plainly, one at a time. In T3, a worker's brief says where it asks, never with a question card, and names your thread as the second receiver where the channel can (`t3.md`, Questions).
 
