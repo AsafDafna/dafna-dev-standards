@@ -145,14 +145,14 @@ class LineTest(CliTest):
         base = self.write("b.json", arm(0))
         head = self.write("h.json", arm(1))
         res = self.cli(
-            "line", "--suite", "coo", "--suite-hash", "def5678", "--model", "opus",
+            "line", "--suite", "lead", "--suite-hash", "def5678", "--model", "opus",
             "--aa", "3333333", "--classes", classes, "--base", base, "--head", head,
             "--exit-codes", "0 0",
         )
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertEqual(
             res.stdout,
-            "Eval: coo-suite def5678, A/A 3333333, opus, 3/5 runs per guard/climb case: "
+            "Eval: lead-suite def5678, A/A 3333333, opus, 3/5 runs per guard/climb case: "
             "guard 1/1 -> 1/1; climb 0.00 -> 1.00 (+1.00, p=0.000); run errors 0/0; $2.00\n",
         )
 
@@ -160,7 +160,7 @@ class LineTest(CliTest):
         classes = self.write("k.tsv", "k1-alpha\tguard\nk2-bravo\tguard\n")
         arm = {"k1-alpha": [0, 0, 0], "k2-bravo": [1, 1, 1]}
         res = self.cli(
-            "line", "--suite", "coo", "--suite-hash", "def5678", "--model", "opus",
+            "line", "--suite", "lead", "--suite-hash", "def5678", "--model", "opus",
             "--aa", "3333333", "--classes", classes,
             "--base", self.write("b.json", make_result(arm, 1.0)),
             "--head", self.write("h.json", make_result(arm, 1.0)),
@@ -197,7 +197,7 @@ class LineTest(CliTest):
         head = {g: [1, 1, 0] for g in guards}
         base["k5-echo"] = head["k5-echo"] = [0] * 5
         args = [
-            "line", "--suite", "coo", "--suite-hash", "def5678", "--model", "opus",
+            "line", "--suite", "lead", "--suite-hash", "def5678", "--model", "opus",
             "--aa", "3333333", "--classes", classes,
             "--base", self.write("a1.json", make_result(base, 2.0)),
             "--head", self.write("a2.json", make_result(head, 2.0)),
@@ -215,7 +215,7 @@ class LineTest(CliTest):
         rerun = "rerun 6/6 -> 5/6, Fisher p=0.50, not significant"
         self.assertEqual(
             res.stdout,
-            "Eval: coo-suite def5678, A/A 3333333, opus, 3/5 runs per guard/climb case: "
+            "Eval: lead-suite def5678, A/A 3333333, opus, 3/5 runs per guard/climb case: "
             "guard 4/4 -> 3/4 (K1 runs 3/3 -> 2/3; K2 runs 3/3 -> 2/3; K3 runs 3/3 -> 2/3; "
             f"K4 runs 3/3 -> 2/3; K1 {rerun}; K2 {rerun}; K3 {rerun}; unresolved: K4); "
             "climb 0.00 -> 0.00 (+0.00, p=1.00, within noise); run errors 0/1; $5.50\n",

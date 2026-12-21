@@ -12,9 +12,9 @@
       "description": "Always-on workflow rules (injected at SessionStart and SubagentStart) + lessons-log, spec-review, plan-review, checklists, dev-env-setup, migrate, diagram-rules, test-audit skills + bootstrap-repo/dedup-local-skills commands"
     },
     {
-      "name": "coo",
-      "source": "./plugins/coo",
-      "description": "Chief-of-Staff orchestrator mode (user-level opt-in)"
+      "name": "lead",
+      "source": "./plugins/lead",
+      "description": "Lead mode for a project, a group of repos or a feature (user-level opt-in)"
     },
     {
       "name": "open-items",

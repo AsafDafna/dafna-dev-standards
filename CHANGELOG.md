@@ -1,5 +1,168 @@
 # Changelog
 
+## lead 2.0.0, core 1.13.2 — coo becomes lead: project, group and feature scope
+
+- SKILL.md, description: the scope is now "repo, group or feature", and
+  a one-repo single task loads the skill only when `/lead` is typed. "act
+  as COO" leaves the verbs, so the description stays under 300
+  characters (299 → 295).
+- SKILL.md, first line: the lead of one project, a group of repos or one
+  feature routes the work, tracks it and filters what reaches the user.
+- SKILL.md, Entry gate: a typed `/lead` always enters. Only a first
+  message with the line `Feature thread: <slug>` enters at feature
+  scope. An explicit verb still enters directly. Without `/lead` or a
+  verb, a single-repo single task, such as a small, contained fix, gets
+  no lead.
+- SKILL.md, section 1, now "Scope, lead folder and substrate": the three
+  scopes, and the lead folder (`<parent>/.leads/<repo>/state.md`,
+  `<parent>/.leads/state.md`, `<parent>/.leads/<repo>/feature-<slug>.md`),
+  found from the main checkout, also from a linked worktree. The folder
+  stays outside git and holds no secrets. If a write there is refused,
+  the lead says so once, goes on without the file and never writes state
+  inside the repo. Orientation also prints the lead folder and reads the
+  state file. New lines: when a project lead opens a feature lead, and
+  outside T3, a big feature's brainstorm runs in its feature lead's
+  session (other kinds: `orchestration.md`, Feature leads).
+- SKILL.md, section 3: a new first step reads the state file at start and
+  after each compaction. With no file, the lead makes it with the Write
+  tool, holder line first. After a handoff (holder none), it puts its
+  holder line in place and keeps the rest. If another lead holds the
+  file, the lead tells the user and waits for a yes. New steps: update
+  the file at its events, and hand off at the planned points. The
+  checkpoint step names the state file; the memory pickup brief points
+  to it.
+- orchestration.md, new bullet "State file and handoffs": the
+  `permissions.additionalDirectories` need, the holder line, the
+  `## Workers`, `## Decisions` and `## Next` sections, the feature lead's
+  status file, IDs only, backups and when to delete them, when to hand
+  off, and when a feature or group file is deleted. New bullet "Feature
+  leads": outside T3, a feature lead is its own session (a herdr pane or
+  tab, or a new terminal session), and its first message is `/lead`, the
+  `Feature thread: <slug>` line and the brief. Open-item hand-off: the
+  session page links to the state file and does not copy it.
+- SKILL.md, section 2 (role split): a group lead still writes no code;
+  a small change goes to the repo's project lead in T3, or to a worker
+  outside T3. A project or feature lead touches what a group lead
+  touches, and also writes a change itself, in its own worktree, but only
+  when its estimate is well under 3 files and 50 changed lines in all,
+  tests included. It follows Own small change from the start. If the
+  count before the commit is past the line, it hands its branch to a
+  worker. Big work and small changes that can run side by side go to
+  workers. Section 3: a lead may take a small change itself, and the
+  simplify pass and hostile review run before a worker's PR.
+- orchestration.md, Workers: "does not write code" moves to SKILL.md,
+  section 2, for a group lead. Adversarial review: now before every worker PR, and the reason
+  "the role split forbids that" goes. New bullet "Own small change": the
+  lead's worktree from `git worktree add -b`, the count before the
+  commit (`git add -A`, then `git diff --cached --stat`, so new files
+  count too), the simplify pass inline and the code review in a fresh
+  subagent, and the hand-off: commit, remove the worktree, and brief a
+  worker who checks the branch out with no `-b`.
+- t3.md, Review: the vendor rule fails closed. Workers, reviewers and
+  helpers run on Claude unless the user's rules allow other vendors for
+  that repo; then the lead picks from the model guide that those rules
+  name. This replaces the rule that sent every hostile review to another
+  vendor. The `canRunCrossProviderChildTask` guard and the fallback stay.
+  The simplify pass and small fixes go back to the worker for a worker's
+  PR. For the lead's own change, the code review is a child without a
+  worktree, or the repo's own review command; the simplify pass runs
+  inline, as orchestration.md, Own small change, says.
+- t3.md, new bullet "Questions": no question cards, because a card
+  pauses its thread. Plain text in a live chat; otherwise, and always
+  for a worker, the question channel that the user's rules or tools
+  name, with a copy to the lead's thread where the channel has a copy
+  field. The lead finds the channel at start (the user's rules, or a tool
+  server that says to ask the user through it, such as an `ask_owner`
+  tool), and each worker brief carries one literal question line: never
+  a question card; ask with that tool and copy the lead's thread, or,
+  only without a channel, end the report with the question; the lead
+  then sends the answer with `t3_thread_send`. The user's and the repo's
+  rules win. No eval case runs in T3, so the T3 practice run is this
+  rule's test.
+- t3.md, new bullet "Feature leads and brainstorms": a feature lead runs
+  in its own thread, a `delegate_task` child or a top-level thread, each
+  in a worktree, with `/lead` and the `Feature thread: <slug>` line. A
+  lead that a lead launches runs on Claude Opus on its project's
+  account. Brainstorm threads for a big feature, a small change and a
+  topic across projects.
+- t3.md, Where work runs: a small change in another repo goes to that
+  repo's project thread. Workers: no worker makes a new checkout in the
+  shell, a new-work brief renames the branch that T3 made, and a
+  hand-off brief names the lead's branch. New bullet "Your thread": the
+  lead reads its own thread id and title, names the title in its holder
+  line, and finds the question channel. The lead's own
+  worktree comes from orchestration.md, Own small change, which the
+  opening keeps.
+- SKILL.md, Briefs and reports: in T3, each worker's brief carries the
+  question line from `t3.md`, Questions. Section 1:
+  the feature-lead bullet points to `t3.md` for T3.
+- .claude/eval-targets: `t3.md` joins it. No eval case runs in T3, so a
+  `t3.md` change names that gap.
+- docs/personal-setup.md, new section "Lead folders": the
+  `permissions.additionalDirectories` lines for `.leads` and `.worktrees`.
+- New hook, `SessionStart` on `compact`: it adds a note that tells a
+  lead to load the skill again and read its own file in the lead folder
+  before its next step. A session that is not a lead ignores the note.
+- Rename: `plugins/coo` becomes `plugins/lead` and `skills/coo` becomes
+  `skills/lead`. `plugin.json` goes from 1.0.12 to 2.0.0, with the new
+  name and the marketplace entry. The skill frontmatter name is `lead`,
+  the command is `/lead`, and the eval suites and graders use the new
+  name. The thread marker is now `Project thread: opened by /lead for
+  this repo.`; for one version the old line `opened by /coo` still
+  counts.
+- Install note: `lead` replaced `coo`. On each account, the same day:
+  `/plugin marketplace update dafna-dev-standards`; `/plugin install
+  lead@dafna-dev-standards`; remove the `coo` entry from
+  `enabledPlugins`; add the "Lead folders" lines from
+  `docs/personal-setup.md`; change your own rules that name `/coo` to
+  `/lead`. README, CONTRIBUTING and `docs/personal-setup.md` use the new
+  name.
+- core 1.13.2: the command lists in `bootstrap-repo` and
+  `dedup-local-skills` name `lead` instead of `coo`, as the earlier list
+  edits did in core 1.10.0. The two probe rows of the core eval README
+  say "(then `coo`)".
+- Final-review fixes, SKILL.md: a group lead that catches itself in
+  project code sends the change where the role split says. Step 1 names
+  a feature lead's status file.
+- Final-review fixes, orchestration.md: Own small change gives the
+  worktree path (`<parent>/.worktrees/<repo>-<branch>`, or the repo's),
+  runs the simplify pass before the commit, and keeps the hand-off
+  ritual to outside T3. A feature lead's status file also holds
+  `## Workers` and `## Decisions`. Feature leads adds the small-change
+  and cross-project brainstorms outside T3. Open-item hand-off: the lead
+  gives the code and the URL to whoever opens the successor. Model per
+  dispatch names the core line "Pass `model:`".
+- Final-review fixes, t3.md: a hand-off brief tells the worker to run
+  `git switch <branch>` (no `-b`) after the lead removes its own
+  worktree. One model
+  rule for a lead that a lead launches: `modelSelection` or
+  `target.model`, Claude Opus on the account that the user's rules give
+  its repo.
+- Final-review fixes, hook: the note also tells the lead to read
+  `orchestration.md` again (and `t3.md` in T3), because after a
+  compaction Claude Code attaches SKILL.md again, but not those files.
+- SKILL.md, briefs: the lead puts a fixed sentence in each implementer's
+  brief, word for word. The implementer names the source of each blocker
+  and gives build time and waiting time apart. Anything without a source
+  is a suggestion and blocks nothing. The lead gives the user both
+  times, build time first. Reviewer briefs do not carry it, so a review
+  finding still blocks.
+- t3.md, new bullet "Effort": a lead that names a model for a new
+  top-level thread, or for a child on another provider instance (another
+  account or vendor), also passes that model's effort option at its own
+  level. T3 carries the lead's effort only to a child on the lead's own
+  instance; a named model otherwise starts at its own default (Opus by
+  name: medium).
+- t3.md, Your thread: `parentThreadId` means your own id only in
+  `orchestrator_capabilities`.
+- New docs/t3-setup.md: the T3 Code settings that `lead` and `core`
+  work best with (accounts, default model and effort, the text and
+  writer models, worktree folder, branch and commit style, long runs,
+  questions, other vendors). Checked on T3 Code 0.1.17.
+- Sizes, before → after: SKILL.md 5089 → 8273 bytes, orchestration.md
+  5986 → 8799 bytes, t3.md 2622 → 5880 bytes, docs/personal-setup.md
+  4139 → 4854 bytes.
+
 ## core 1.13.1 — shorter RULES.md; the size cap is a character goal
 
 - RULES.md: a shorter title. In Workflow, shorter wording for "other

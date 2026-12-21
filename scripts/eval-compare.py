@@ -249,7 +249,7 @@ def parse_args(argv):
     sub = parser.add_subparsers(dest="command", required=True)
 
     line = sub.add_parser("line")
-    line.add_argument("--suite", choices=["core", "coo"], required=True)
+    line.add_argument("--suite", choices=["core", "lead"], required=True)
     line.add_argument("--suite-hash", required=True)
     line.add_argument("--model", required=True)
     line.add_argument("--base-ref")
