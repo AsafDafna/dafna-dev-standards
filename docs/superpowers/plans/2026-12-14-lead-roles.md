@@ -468,7 +468,7 @@ Not a release gate (the owner, 2026-12-16): the release follows Task 9. The othe
   - that the job's first message to the lead tells it to start every `claude` it opens with the same two flags (spec, Rollout). The skill text does not carry this rule, because it is needed only for the test;
   - Task 9's pass criteria, where the other user, who ran the job, judges whether it took less of their attention than `/coo` (spec: "the user who ran it");
   - a request to report on the PR.
-- [ ] **Step 3: Read their report.** A failed job follows Task 9's failure path: the fix is measured with the rule for a fix after Task 8's A/A (Global Constraints), and the job runs again. After the release, a fix ships in a later release.
+- [ ] **Step 3: Read their report.** This job does not gate the merge. A fault it finds is fixed in the text that owns it, measured with the rule for a fix after Task 8's A/A (Global Constraints), and shipped in the next release.
 
 ---
 

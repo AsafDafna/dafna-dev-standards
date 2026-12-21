@@ -75,9 +75,10 @@
   server that says to ask the user through it, such as an `ask_owner`
   tool), and each worker brief carries one literal question line: never
   a question card; ask with that tool and copy the lead's thread, or,
-  only without a channel, end the report with the question; the lead then sends the answer with
-  `t3_thread_send`. The user's and the repo's rules win. No eval case
-  runs in T3, so the T3 practice run is this rule's test.
+  only without a channel, end the report with the question; the lead
+  then sends the answer with `t3_thread_send`. The user's and the repo's
+  rules win. No eval case runs in T3, so the T3 practice run is this
+  rule's test.
 - t3.md, new bullet "Feature leads and brainstorms": a feature lead runs
   in its own thread, a `delegate_task` child or a top-level thread, each
   in a worktree, with `/lead` and the `Feature thread: <slug>` line. A
@@ -92,8 +93,8 @@
   line, and finds the question channel. The lead's own
   worktree comes from orchestration.md, Own small change, which the
   opening keeps.
-- SKILL.md, Briefs and reports: in T3, a worker's brief says where it
-  asks and names the lead's thread as the second receiver. Section 1:
+- SKILL.md, Briefs and reports: in T3, each worker's brief carries the
+  question line from `t3.md`, Questions. Section 1:
   the feature-lead bullet points to `t3.md` for T3.
 - .claude/eval-targets: `t3.md` joins it. No eval case runs in T3, so a
   `t3.md` change names that gap.
@@ -120,8 +121,7 @@
   `dedup-local-skills` name `lead` instead of `coo`, as the earlier list
   edits did in core 1.10.0. The two probe rows of the core eval README
   say "(then `coo`)".
-- Final-review fixes, SKILL.md: in T3, a worker's brief also says never
-  to ask with a question card. A group lead that catches itself in
+- Final-review fixes, SKILL.md: a group lead that catches itself in
   project code sends the change where the role split says. Step 1 names
   a feature lead's status file.
 - Final-review fixes, orchestration.md: Own small change gives the
@@ -132,8 +132,9 @@
   and cross-project brainstorms outside T3. Open-item hand-off: the lead
   gives the code and the URL to whoever opens the successor. Model per
   dispatch names the core line "Pass `model:`".
-- Final-review fixes, t3.md: a hand-off brief tells the worker to run `git switch
-  <branch>` (no `-b`) after the lead removes its own worktree. One model
+- Final-review fixes, t3.md: a hand-off brief tells the worker to run
+  `git switch <branch>` (no `-b`) after the lead removes its own
+  worktree. One model
   rule for a lead that a lead launches: `modelSelection` or
   `target.model`, Claude Opus on the account that the user's rules give
   its repo.
@@ -151,7 +152,8 @@
   account or vendor), also passes that model's effort option at its own
   level. T3 carries the lead's effort only to a child on the lead's own
   instance; a named model otherwise starts at its own default (Opus by
-  name: medium). Your thread: `parentThreadId` means your own id only in
+  name: medium).
+- t3.md, Your thread: `parentThreadId` means your own id only in
   `orchestrator_capabilities`.
 - Sizes, before → after: SKILL.md 5089 → 8273 bytes, orchestration.md
   5986 → 8799 bytes, t3.md 2622 → 5880 bytes, docs/personal-setup.md
