@@ -145,8 +145,13 @@
   brief, word for word. The worker names the source of each blocker and
   gives build time and waiting time apart. Anything without a source
   is a suggestion and blocks nothing.
+- t3.md, Workers: a lead that names a model for a new top-level thread,
+  or for a child on another provider, also passes that model's effort
+  option at its own level. T3 carries the lead's effort only to a child
+  on the lead's own provider; a named model otherwise starts at its own
+  default (Opus by name: medium).
 - Sizes, before → after: SKILL.md 5089 → 8351 bytes, orchestration.md
-  5986 → 8799 bytes, t3.md 2622 → 5255 bytes, docs/personal-setup.md
+  5986 → 8799 bytes, t3.md 2622 → 5664 bytes, docs/personal-setup.md
   4139 → 4854 bytes.
 
 ## core 1.13.1 — shorter RULES.md; the size cap is a character goal
