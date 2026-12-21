@@ -4,7 +4,7 @@
 
 **Goal:** Turn the `coo` plugin into the `lead` plugin (2.0.0) for project, group and feature scope, with a state file, the lead's own small changes and the new T3 rules. Each step is measured against today's `coo`.
 
-**Architecture:** The plugin is prompt text (`SKILL.md`, `orchestration.md`, `t3.md`) plus one new `SessionStart` hook on `compact`. Three behaviour steps land under the old name `coo`. Each is measured with `scripts/eval-compare.sh coo` against one baseline A/A run of a frozen 12-case suite. Then one rename-only step, checked with an A/A run of the `lead` suite. Then two real jobs run from the branch, before any merge.
+**Architecture:** The plugin is prompt text (`SKILL.md`, `orchestration.md`, `t3.md`) plus one new `SessionStart` hook on `compact`. Three behaviour steps land under the old name `coo`. Each is measured with `scripts/eval-compare.sh coo` against one baseline A/A run of a frozen 12-case suite. Then one rename-only step, checked with an A/A run of the `lead` suite. Then the T3 job runs from the branch, before any merge; the herdr job (Task 10) is optional.
 
 **Tech Stack:** Markdown skill files; Claude Code plugin hooks; `claude plugin eval` through `scripts/eval-compare.sh` and `.py`; `scripts/check-graders.mjs`; POSIX sh; Python 3 stdlib `unittest`; T3 Code and herdr for the live checks.
 
@@ -74,7 +74,7 @@
 | `t3.md`: review (P3), questions (D9, P4, P9), feature-lead and brainstorm threads (D10), worker checkout line (P5); `SKILL.md` Briefs T3 line; `t3.md` joins `.claude/eval-targets` | 6 |
 | Rename: folders, `plugin.json` 2.0.0, marketplace, frontmatter and verbs, marker, eval graders, checks and prompts, `eval-compare` suite names, `.claude/eval-targets` paths | 7 |
 | Docs: `README.md`, `CONTRIBUTING.md`, the two core commands, `plugins/core/evals/README.md`, `docs/personal-setup.md`, `CHANGELOG.md` | 8 |
-| Build order: the two real jobs | 9, 10 |
+| Build order: the real jobs | 9, 10 (optional) |
 | Rollout: merge and installs | 11 |
 
 ## Values passed between tasks
@@ -468,7 +468,7 @@ Not a release gate (the owner, 2026-12-16): the release follows Task 9. The othe
   - that the job's first message to the lead tells it to start every `claude` it opens with the same two flags (spec, Rollout). The skill text does not carry this rule, because it is needed only for the test;
   - Task 9's pass criteria, where the other user, who ran the job, judges whether it took less of their attention than `/coo` (spec: "the user who ran it");
   - a request to report on the PR.
-- [ ] **Step 3: Read their report.** A failed job follows Task 9's failure path: the fix is measured with the rule for a fix after Task 8's A/A (Global Constraints), the job runs again, and `coo` stays as it is.
+- [ ] **Step 3: Read their report.** A failed job follows Task 9's failure path: the fix is measured with the rule for a fix after Task 8's A/A (Global Constraints), and the job runs again. After the release, a fix ships in a later release.
 
 ---
 
@@ -480,7 +480,7 @@ Not a release gate (the owner, 2026-12-16): the release follows Task 9. The othe
 - [ ] **Step 2: Write the PR body.**
   - The `Eval:` lines of Tasks 3, 5 and 6, and the A/A lines of Tasks 2 and 8.
   - The waivers and their gaps: `t3.md` (no T3 case), the hook text (no case can compact), herdr and feature scope (no case).
-  - The Task 5 live check result, the Task 6 smoke check result, the two job results and the size table.
+  - The Task 5 live check result, the Task 6 smoke check result, the job results and the size table.
   - A fresh session still shows `[dafna-core rules v1.0.0]`, and `/lead` loads.
 - [ ] **Step 3: Before the merge, the owner tells the other users** (the message needs his yes). Then the owner merges.
 - [ ] **Step 4: The same day, on each account of each user:**

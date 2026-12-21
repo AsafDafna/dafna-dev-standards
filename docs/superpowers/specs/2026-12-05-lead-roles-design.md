@@ -106,10 +106,10 @@ Each real job passes when: the state file was current at each handoff; no questi
 
 ## Rollout
 
-Spec → reviews → the owner approves → the tests above (run on 2026-12-06 and 12-07, before the other users' review) → the other users review → plan → build (the steps above) → one real job on each substrate whose behaviour changed, run from the branch: T3 on the owner's side, herdr on the other user's side → merge → each user installs `lead`.
+Spec → reviews → the owner approves → the tests above (run on 2026-12-06 and 12-07, before the other users' review) → the other users review → plan → build (the steps above) → one real job on each substrate whose behaviour changed, run from the branch: T3 on the owner's side, and herdr on the other user's side (optional, D11) → merge → each user installs `lead`.
 
 In a terminal or herdr, the branch build loads with `--plugin-dir`. In T3 it loads through `CLAUDE_CODE_PLUGIN_DIRS` in the user's settings, which every new session of that account then loads, so the T3 job runs in a quiet period. In both, a branch build that keeps the name `coo` replaces the installed `coo` in that session (the debug log: "overrides installed version"). For the rename step, a terminal or herdr session turns the installed `coo` off for itself only with `--settings '{"enabledPlugins":{"coo@dafna-dev-standards":false}}'` (tested on 2026-12-07: that session lost `coo`, and a session without the flag kept it). In T3 that switch is account-wide (`enabledPlugins` in the user settings), inside the same quiet period. Every session that a job starts needs the same build: under herdr the lead adds the same flags to each `claude` it starts, and in T3 the settings go on every account the job uses.
 
-Nothing merges before both jobs pass, because the marketplace updates installed plugins from `main`. If the job fails, `coo` stays as it is.
+Nothing merges before the T3 job passes, because the marketplace updates installed plugins from `main`. If it fails, `coo` stays as it is.
 
 **The rename ships in one release** (the owner, after the tests). From the update after the merge until a user installs `lead`, neither `coo` nor `lead` loads for that user (the local-marketplace test above; the GitHub marketplace is expected to act the same). So the owner tells the other users before the merge, and each user installs `lead` on each account the same day.

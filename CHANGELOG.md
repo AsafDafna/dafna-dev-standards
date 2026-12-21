@@ -70,12 +70,12 @@
 - t3.md, new bullet "Questions": no question cards, because a card
   pauses its thread. Plain text in a live chat; otherwise, and always
   for a worker, the question channel that the user's rules or tools
-  name, with the lead's thread as a second receiver where the channel
-  can. The lead finds the channel at start (the user's rules, or a tool
+  name, with a copy to the lead's thread where the channel has a copy
+  field. The lead finds the channel at start (the user's rules, or a tool
   server that says to ask the user through it, such as an `ask_owner`
-  tool), and each worker brief carries one literal question line: ask
-  with that tool and copy the lead's thread, or, only without a channel,
-  end the report with the question; the lead then sends the answer with
+  tool), and each worker brief carries one literal question line: never
+  a question card; ask with that tool and copy the lead's thread, or,
+  only without a channel, end the report with the question; the lead then sends the answer with
   `t3_thread_send`. The user's and the repo's rules win. No eval case
   runs in T3, so the T3 practice run is this rule's test.
 - t3.md, new bullet "Feature leads and brainstorms": a feature lead runs
@@ -132,8 +132,7 @@
   and cross-project brainstorms outside T3. Open-item hand-off: the lead
   gives the code and the URL to whoever opens the successor. Model per
   dispatch names the core line "Pass `model:`".
-- Final-review fixes, t3.md: a worker always asks through the question
-  channel. A hand-off brief tells the worker to run `git switch
+- Final-review fixes, t3.md: a hand-off brief tells the worker to run `git switch
   <branch>` (no `-b`) after the lead removes its own worktree. One model
   rule for a lead that a lead launches: `modelSelection` or
   `target.model`, Claude Opus on the account that the user's rules give
@@ -141,17 +140,21 @@
 - Final-review fixes, hook: the note also tells the lead to read
   `orchestration.md` again (and `t3.md` in T3), because after a
   compaction Claude Code attaches SKILL.md again, but not those files.
-- SKILL.md, briefs: the lead puts a fixed sentence in each worker's
-  brief, word for word. The worker names the source of each blocker and
-  gives build time and waiting time apart. Anything without a source
-  is a suggestion and blocks nothing.
-- t3.md, Workers: a lead that names a model for a new top-level thread,
-  or for a child on another provider, also passes that model's effort
-  option at its own level. T3 carries the lead's effort only to a child
-  on the lead's own provider; a named model otherwise starts at its own
-  default (Opus by name: medium).
-- Sizes, before → after: SKILL.md 5089 → 8351 bytes, orchestration.md
-  5986 → 8799 bytes, t3.md 2622 → 5664 bytes, docs/personal-setup.md
+- SKILL.md, briefs: the lead puts a fixed sentence in each implementer's
+  brief, word for word. The implementer names the source of each blocker
+  and gives build time and waiting time apart. Anything without a source
+  is a suggestion and blocks nothing. The lead gives the user both
+  times, build time first. Reviewer briefs do not carry it, so a review
+  finding still blocks.
+- t3.md, new bullet "Effort": a lead that names a model for a new
+  top-level thread, or for a child on another provider instance (another
+  account or vendor), also passes that model's effort option at its own
+  level. T3 carries the lead's effort only to a child on the lead's own
+  instance; a named model otherwise starts at its own default (Opus by
+  name: medium). Your thread: `parentThreadId` means your own id only in
+  `orchestrator_capabilities`.
+- Sizes, before → after: SKILL.md 5089 → 8273 bytes, orchestration.md
+  5986 → 8799 bytes, t3.md 2622 → 5880 bytes, docs/personal-setup.md
   4139 → 4854 bytes.
 
 ## core 1.13.1 — shorter RULES.md; the size cap is a character goal
