@@ -1,5 +1,9 @@
 # Changelog
 
+## lead 2.1.0 — hand-off in place inside T3
+
+- t3.md, new bullet Hand-off in place: at a hand-off point, a lead in T3 writes its state file, keeps its holder line and sends its own thread a fresh start (`t3_thread_send`, `freshContext: true`): `/lead`, a feature lead's `Feature thread:` line, a Resume line and, when open items moved, their `take_items` code. No successor thread opens. The first paragraph names the clear-holder and successor steps as replaced.
+
 ## lead 2.0.0, core 1.13.2 — coo becomes lead: project, group and feature scope
 
 - SKILL.md, description: the scope is now "repo, group or feature", and

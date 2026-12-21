@@ -1,5 +1,5 @@
 {
   "name": "lead",
   "description": "Lead mode for one project, a group of repos or one feature: routes work to workers, tracks it, and filters what reaches the user",
-  "version": "2.0.0"
+  "version": "2.1.0"
 }
