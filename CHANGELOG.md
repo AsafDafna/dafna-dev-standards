@@ -155,6 +155,10 @@
   name: medium).
 - t3.md, Your thread: `parentThreadId` means your own id only in
   `orchestrator_capabilities`.
+- New docs/t3-setup.md: the T3 Code settings that `lead` and `core`
+  work best with (accounts, default model and effort, the text and
+  writer models, worktree folder, branch and commit style, long runs,
+  questions, other vendors). Checked on T3 Code 0.1.17.
 - Sizes, before → after: SKILL.md 5089 → 8273 bytes, orchestration.md
   5986 → 8799 bytes, t3.md 2622 → 5880 bytes, docs/personal-setup.md
   4139 → 4854 bytes.
