@@ -4,7 +4,7 @@
 
 - spec-review, the owner's brief: the main parts are short bullets, a table holds only names or
   labels, never explanations, and the brief follows the owner's reply style. "One-page" now has a
-  measure: at most 450 words. Asaf (2026-12-07) on a brief whose table cells held whole sentences:
+  measure: at most 450 words, and every proposal and open question is named. Asaf (2026-12-07) on a brief whose table cells held whole sentences:
   "still reads too long, mainly a lot of text in table cells, everything should be easy to read and
   understand".
 

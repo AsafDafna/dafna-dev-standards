@@ -37,7 +37,7 @@ Then, in plain words and in the style the owner's rules set for replies:
 
 Use a table only for names or labels, never for explanations.
 
-Mark what the spec itself calls a proposal or an open question.
+Name and mark every proposal and open question in the spec, also when space is short.
 
 ### Check Families (for the `category` tag)
 
