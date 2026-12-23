@@ -1,5 +1,13 @@
 # Changelog
 
+## core 1.13.3 — the owner's brief puts its parts in bullets, not table cells
+
+- spec-review, the owner's brief: the main parts are short bullets, a table holds only names or
+  labels, never explanations, and the brief follows the owner's reply style. It names every proposal
+  and open question in the spec. Asaf (2026-12-07) on a brief whose table cells held whole sentences:
+  "still reads too long, mainly a lot of text in table cells, everything should be easy to read and
+  understand".
+
 ## lead 2.1.0 — hand-off in place inside T3
 
 - t3.md, new bullet Hand-off in place: at a hand-off point, a lead in T3 writes its state file, keeps its holder line and sends its own thread a fresh start (`t3_thread_send`, `freshContext: true`): `/lead`, a feature lead's `Feature thread:` line, a Resume line and, when open items moved, their `take_items` code. No successor thread opens. The first paragraph names the clear-holder and successor steps as replaced.
