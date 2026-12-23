@@ -27,12 +27,12 @@ The script copies the suite from `--suite-ref` into temp worktrees of both commi
 | Probe | Result |
 |---|---|
 | P1 the core rules reach the session | yes: C1 quotes the marker with no tool call |
-| P2 the core rules reach a coo case | yes |
+| P2 the core rules reach a lead case (then `coo`) | yes |
 | P3 the stub helper loads and records each `Agent` call | yes |
 | P4 the graders see the original call | yes: the call record holds the lead's own brief and model |
 | P5 `EVAL_STUB_REPLY_<n>` reaches the hook | yes |
 | P6 the flow goes on after a stub reply | yes |
-| P7 coo does not stop for herdr | yes |
+| P7 lead (then `coo`) does not stop for herdr | yes |
 | P8 a file grader reads `.git/` | yes |
 | P9 the agent reads a `.claude/lessons.md` that the scaffold wrote | yes |
 | P10 effort can be set | no: runs use the default effort |

@@ -302,7 +302,7 @@ class EvalCompareShTest(unittest.TestCase):
         self.assertIn("--no-publish", argv)
         self.assertEqual(calls[0]["cases"], ["c1-alpha", "c2-bravo"])
         self.assert_clean(self.results_dir(res))
-        res = self.run_sh("coo", "--no-plugin", self.base)
+        res = self.run_sh("lead", "--no-plugin", self.base)
         self.assertEqual(res.returncode, 2)
         self.assertEqual(len(self.eval_calls()), 1)
 

@@ -6,7 +6,7 @@
 set -u
 
 cap_main_core=13
-cap_main_coo=15
+cap_main_lead=20
 cap_rerun=4
 cap_noplugin=8
 
@@ -16,8 +16,8 @@ extra_env='CLAUDE_EFFORT MAX_THINKING_TOKENS DISABLE_INTERLEAVED_THINKING'
 
 usage() {
   cat >&2 <<'EOF'
-usage: eval-compare.sh <core|coo> <base> <head> [--suite-ref <ref>] [--reuse-base <dir>] [--covers <text>] [--jobs <n>]
-       eval-compare.sh <core|coo> --aa <commit> [--suite-ref <ref>] [--update <dir> --cases "<case dirs>"] [--jobs <n>]
+usage: eval-compare.sh <core|lead> <base> <head> [--suite-ref <ref>] [--reuse-base <dir>] [--covers <text>] [--jobs <n>]
+       eval-compare.sh <core|lead> --aa <commit> [--suite-ref <ref>] [--update <dir> --cases "<case dirs>"] [--jobs <n>]
        eval-compare.sh core --no-plugin <commit> [--suite-ref <ref>] [--jobs <n>]
 EOF
   exit 2
@@ -52,7 +52,7 @@ trap 'cleanup; exit 143' TERM
 [ $# -ge 1 ] || usage
 suite=$1
 shift
-case $suite in core | coo) ;; *) usage ;; esac
+case $suite in core | lead) ;; *) usage ;; esac
 mode=main base='' head='' commit='' suite_ref=origin/main reuse='' covers='' jobs=1 update='' cases='' cases_given=''
 while [ $# -gt 0 ]; do
   case $1 in
@@ -93,7 +93,7 @@ case $mode in
 esac
 case $jobs in '' | *[!0-9]*) die "--jobs takes a number from 1 to 8" ;; esac
 [ "$jobs" -ge 1 ] && [ "$jobs" -le 8 ] || die "--jobs takes a number from 1 to 8"
-case $suite in core) cap_main=$cap_main_core ;; coo) cap_main=$cap_main_coo ;; esac
+case $suite in core) cap_main=$cap_main_core ;; lead) cap_main=$cap_main_lead ;; esac
 
 here=$(cd "$(dirname "$0")" && pwd -P) || exit 2
 py=$here/eval-compare.py

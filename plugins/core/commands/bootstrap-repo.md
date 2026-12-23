@@ -21,7 +21,7 @@ Steps, in order; show a summary table at the end:
    user from `gh api user -q .login` (ask if gh is unavailable).
 3. Skill-collision check, report only, against the fixed list of skills this
    marketplace ships — lessons-log, spec-review, plan-review, checklists,
-   dev-env-setup, migrate, diagram-rules, test-audit (core), coo (the `coo`
+   dev-env-setup, migrate, diagram-rules, test-audit (core), lead (the `lead`
    plugin) and secrets (the `secrets` plugin) — regardless of which plugins are
    currently installed: list matching directory names under ~/.claude/skills/.
    Print a warning table: plugin skills are namespaced, so a local copy
