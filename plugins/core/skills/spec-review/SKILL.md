@@ -29,11 +29,13 @@ Its first line names the spec version it matches: the date and the output of `gi
 
 Then, in plain words and in the style the owner's rules set for replies:
 - what changes and why, in two or three lines;
-- the main parts as short bullets: what each does, and its limits. Use a table only for names or labels, never for explanations;
+- the main parts as short bullets: what each does, and its limits;
 - the rules that hold across the parts;
 - what changes for other people;
 - the risks, and what the spec does about each;
 - the next steps.
+
+Use a table only for names or labels, never for explanations.
 
 Mark what the spec itself calls a proposal or an open question.
 
