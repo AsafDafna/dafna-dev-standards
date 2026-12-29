@@ -146,7 +146,8 @@ When an agent asks with a question tool, T3 shows a question card, and
 the card pauses that thread until you answer. The `lead` skill never asks
 that way inside T3. A worker ends its report with its question, and the
 lead asks you in its own chat. If you run a tool server for questions
-(for example, one with an `ask_owner` tool), name it in your own rules:
+(for example, [ask-board](https://github.com/AsafDafna/ask-board), with
+its `ask_owner` tool), name it in your own rules:
 the lead finds it at start and gives it to its workers.
 
 ## Other vendors
