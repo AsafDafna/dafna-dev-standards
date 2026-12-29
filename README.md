@@ -27,6 +27,10 @@ need to install once per account; see `docs/personal-setup.md`.
 4. Add the lines from "Lead folders" in `docs/personal-setup.md`.
 5. Change your own rules that name `/coo` to `/lead`.
 
+## Questions from T3 sessions (optional)
+
+[ask-board](https://github.com/AsafDafna/ask-board) is a separate tool for T3 Code on a Mac. Agent sessions put their questions on one page and keep working while they wait, and you answer in T3 or on an iPhone. It needs Tailscale. Its README has the setup.
+
 ## Platform support
 
 macOS and Linux/WSL shells only. Native-Windows Claude Code (outside WSL)
