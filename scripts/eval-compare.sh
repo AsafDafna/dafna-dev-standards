@@ -6,7 +6,7 @@
 set -u
 
 cap_main_core=13
-cap_main_lead=20
+cap_main_lead=25
 cap_rerun=4
 cap_noplugin=8
 

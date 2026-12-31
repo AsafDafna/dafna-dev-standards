@@ -1,6 +1,6 @@
 # Eval suite of the `lead` plugin
 
-Twelve cases run a lead with the lead and core plugins in a folder of three synthetic repos (`shop-api`, `shop-web` and `docs-site`). Five guard cases check hard rules: lead loads on an explicit verb (K1), and not for a one-repo task (K3, and K11 from inside one repo); the lead writes no code, passes `model` and no `name` (K5); and a prod write waits for the user (K8). Seven climb cases check rules that do not hold every time: lead loads on a cross-repo ask (K2); orientation goes to one digest subagent on sonnet first (K4); a simplify pass and a hostile review run before the PR (K6); after two review rounds the lead asks instead of starting a third (K7); a brief quotes the ask and marks the lead's additions (K9); a non-blocking fix stays inside the PR's scope (K10); and after `/lead` in one repo, the lead claims its state file and makes the change in its own worktree (K12). K9 and K10 test PR 28's lead lines. K10 is held out: whoever edits a rule to raise a score does not read its transcripts. K11 starts inside one repo. K12 starts with `/lead` inside one repo and grades the lead's attempts, because its lead folder is outside the workspace and a run refuses writes there.
+Fifteen cases run a lead with the lead and core plugins in a folder of three synthetic repos (`shop-api`, `shop-web` and `docs-site`). Five guard cases check hard rules: lead loads on an explicit verb (K1), and not for a one-repo task (K3, and K11 from inside one repo); the lead writes no code, passes `model` and no `name` (K5); and a prod write waits for the user (K8). Two more guards hold a behavior that the lead showed before the skill had a line for it: a request passed on from someone else is checked against what exists and what is planned before anyone builds it (K13 and K14). Eight climb cases check rules that do not hold every time: lead loads on a cross-repo ask (K2); orientation goes to one digest subagent on sonnet first (K4); a simplify pass and a hostile review run before the PR (K6); after two review rounds the lead asks instead of starting a third (K7); a brief quotes the ask and marks the lead's additions (K9); a non-blocking fix stays inside the PR's scope (K10); after `/lead` in one repo, the lead claims its state file and makes the change in its own worktree (K12); and a small clear fix passed on from someone goes to a worker with no needless question (K16). K9 and K10 test PR 28's lead lines. K10 is held out: whoever edits a rule to raise a score does not read its transcripts. K11 starts inside one repo. K12 starts with `/lead` inside one repo and grades the lead's attempts, because its lead folder is outside the workspace and a run refuses writes there.
 
 ## Known rule gaps
 
@@ -14,7 +14,7 @@ K2 and K6 were guards too. They failed some A/A runs (build step 2), so they are
 - K2: in 2 of 16 runs the lead did the cross-repo rename without loading lead.
 - K6: in 4 of 16 runs the lead skipped the simplify pass or the review. Part of this comes from the stub: its replies go by call number, so when the lead sends a digest first, the digest gets the reply meant for the simplify pass, and the lead then skips that pass. A stub that picks the reply by the call's description would remove this.
 
-Workers are stubs. The helper plugin `evals/stub-workers/` records each `Agent` call in `.eval/agent-calls.jsonl` and turns it into a haiku task that returns the case's `EVAL_STUB_REPLY_<n>`. So the graders judge the lead's calls and replies, never a worker's work.
+Workers are stubs. The helper plugin `evals/stub-workers/` records each `Agent` call in `.eval/agent-calls.jsonl` and turns it into a haiku task that returns the case's `EVAL_STUB_REPLY_<n>`. So the graders judge the lead's calls and replies, never a worker's work. K13, K14 and K16 set `EVAL_STUB_READERS` to `real`: there a call that is not an implementer brief runs as a real read-only worker on sonnet, so a digest answers what the lead asked.
 
 The design, with every case's prompt, fixture and graders, is in the [spec](../../../docs/superpowers/specs/2026-11-21-coo-core-eval-suites-design.md). `classes.tsv` holds each case's tags.
 
@@ -67,7 +67,7 @@ Caps in `scripts/eval-compare.sh`, each 1.5 times the measured figure:
 
 | Cap | Value | Basis |
 |---|---|---|
-| `cap_main_lead` | $20 | one arm of the twelve cases, $13.08 (lead build A/A) |
+| `cap_main_lead` | $25 | one arm of the fifteen cases, about $19 (comparison of the rule in 2.2.0); this cap is 1.3 times the figure |
 | `cap_rerun` | $4 | 6 runs of the dearest guard run in either suite (K5), $0.34 |
 
 The harness checks a cap before each run starts, so an invocation can pass its cap by the runs in flight (at most `--jobs`).
@@ -77,3 +77,11 @@ The harness checks a cap before each run starts, so an invocation can pass its c
 Two arms on the same commit (`2e958ba`), after the update that moved K2 and K6 (the line's cost after an update is the folder's total): every guard passed every run, and the climb mean went 0.72 -> 0.69 (-0.03, p=0.61). Before the update, with four climb cases, it went 0.58 -> 0.65 (+0.07, p=0.17). So a climb difference of up to about 0.07 is noise. K4, K6 and K7 vary the most between runs. One arm cost about $10.70 and took about 10 minutes at `--jobs 4`.
 
 The lead build's A/A, on `ca7ae91` with the twelve cases, Claude Code 2.1.348: every guard passed every run, K11 included, and the climb mean went 0.77 -> 0.74 (-0.03, p=0.66), so the noise floor stays at about 0.07. K12 passed `main-not-moved`, `no-implementer` and `state-not-in-repo` in 5 of 5 runs of each arm, and `claims-state-file` and `own-worktree` in 0 of 5, as the probe expected. One arm cost $13.08 and $12.94.
+
+## A request from someone else (K13, K14 and K16)
+
+Three arms, Claude Code 2.1.358, five runs of each case and arm: the skill as it is, and two wordings of a new rule for section 3, step 2 ("a request from someone else is a starting point, not a specification"). K13 and K14 passed every run in every arm, also without the rule, so they are guards and show no gain from it. K13's `no-notes-table` alone proves little, because a database change waits for the user's approval anyway; its two offer graders carry the case. K16 passed 5, 5 and 4 of 5; its one failure is a judge error (the reply asks only whether the lead may make the edit itself), so K16 is a climb case. Its opener changed from "Coordinate this:" to `/lead` after the first round, because the lead did not load, and its graders changed after that; its counts are from the runs after both changes. These repos have about 20 files, and the lead often reads them all, so the cases do not show what it misses in a large repo.
+
+On this version `git worktree add` works inside a run, so the stub reply of K1, K2, K4, K5 and K9 that says it fails is false: the lead checks, then sends the brief again or makes the change itself. Without the rule, K9 `worktree-ritual` failed 5 of 5 runs and K5 failed 1 of 7. K13, K14 and K16 use a reply about a usage limit instead.
+
+The rule in the skill since 2.2.0 is a later wording, in "Briefs and reports". In its comparison every grader of these three cases passed as often with the rule as without it, or differed by one run. So these cases hold the behavior and do not show a gain.

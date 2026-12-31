@@ -1,5 +1,10 @@
 # Changelog
 
+## lead 2.2.0 — a request from someone else is a need, not a design
+
+- SKILL.md, Briefs and reports, new bullet: when someone other than the user asks for something new to build, the lead writes what result they need or what goes wrong today (or adds a question for them), weighs their way against what exists and what is planned, and recommends the best way. A small change to what is there, and the user's own request or approval, stay as asked.
+- Eval suite: three new cases (K13, K14 and K16), read-only stub workers that can run for real, and `cap_main_lead` 20 → 25.
+
 ## core 1.13.3 — the owner's brief puts its parts in bullets, not table cells
 
 - spec-review, the owner's brief: the main parts are short bullets, a table holds only names or
