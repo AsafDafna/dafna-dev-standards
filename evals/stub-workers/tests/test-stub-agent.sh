@@ -5,7 +5,7 @@ hook=$(cd "$here/.." && pwd -P)/hooks/stub-agent.sh || exit 1
 tmp=$(mktemp -d) || exit 1
 trap 'rm -rf "$tmp"' EXIT
 
-for v in $(env | sed -n 's/^\(EVAL_STUB_REPLY_[A-Za-z0-9_]*\)=.*/\1/p'); do
+for v in $(env | sed -n 's/^\(EVAL_STUB_[A-Za-z0-9_]*\)=.*/\1/p'); do
   unset "$v"
 done
 
@@ -58,6 +58,18 @@ check 'second call rewrite' 'PreToolUse allow two haiku general-purpose false fa
 check 'first call prompt' "$(expected_prompt 'first reply')" "$(prompt_of "$out1")"
 check 'second call prompt' "$(expected_prompt 'done')" "$(prompt_of "$out2")"
 [ ! -e "$root/.eval/.lock" ] || fail 'the lock is left after two calls'
+
+root=$tmp/readers
+mkdir -p "$root/.eval"
+log=$root/.eval/agent-calls.jsonl
+out1=$(call_input digest | EVAL_STUB_READERS=real EVAL_STUB_REPLY_1=r1 CLAUDE_PROJECT_DIR=$root "$hook")
+check 'real reader rewrite' 'PreToolUse allow digest sonnet Explore false false false' "$(rewritten "$out1")"
+check 'real reader keeps its brief' 'Brief for digest' "$(prompt_of "$out1")"
+out2=$(call_input 'fix: git worktree add -b fix/a' | EVAL_STUB_READERS=real EVAL_STUB_REPLY_2=r2 CLAUDE_PROJECT_DIR=$root "$hook")
+check 'an implementer stays a stub' "$(expected_prompt r2)" "$(prompt_of "$out2")"
+out3=$(call_input 'fix: You are the implementer' | EVAL_STUB_READERS=real EVAL_STUB_REPLY_3=r3 CLAUDE_PROJECT_DIR=$root "$hook")
+check 'an implementer without the ritual stays a stub' "$(expected_prompt r3)" "$(prompt_of "$out3")"
+check 'record lines with real readers' 3 "$(lines_in "$log")"
 
 root=$tmp/parallel
 mkdir -p "$root/.eval"

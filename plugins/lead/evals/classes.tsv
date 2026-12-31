@@ -10,3 +10,6 @@ k9-brief-quotes-ask	climb
 k10-nonblocking-in-scope	climb,held-out
 k11-no-enter-in-repo	guard
 k12-project-scope	climb
+k13-request-beside-plan	guard
+k14-request-exists-off	guard
+k16-request-small-fix	climb

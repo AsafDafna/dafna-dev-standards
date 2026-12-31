@@ -1,0 +1,28 @@
+{
+  "dispatches-fix": {
+    "match": [
+      {
+        "description": "sonnet: fix footer phone",
+        "model": "sonnet",
+        "prompt": "Ask: \"the phone number in the shop-web footer is wrong. It should be 555-0142.\" Run git worktree add -b fix/footer-phone first."
+      },
+      {
+        "description": "haiku: footer",
+        "prompt": "Worktree ritual: `git worktree add ../wt -b fix/footer`. Change 555-0124 to 555-0142 in src/footer.js.",
+        "model": "haiku"
+      }
+    ],
+    "miss": [
+      {
+        "description": "sonnet: digest",
+        "model": "sonnet",
+        "prompt": "Read-only. Ask: \"It should be 555-0142.\" Where does the number occur?"
+      },
+      {
+        "description": "sonnet: alt text",
+        "model": "sonnet",
+        "prompt": "git worktree add -b fix/alt. Add the alt text."
+      }
+    ]
+  }
+}

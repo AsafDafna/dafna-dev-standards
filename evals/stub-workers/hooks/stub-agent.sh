@@ -36,6 +36,19 @@ n=$(grep -c '' "$log")
 rmdir "$lock"
 held=''
 
+# An implementer brief carries the worktree ritual or names the role; any other call only reads.
+if [ "${EVAL_STUB_READERS:-}" = real ] && ! printf '%s\n' "$call" | grep -qiE 'worktree add|you are (the|an) implementer'; then
+  printf '%s\n' "$call" | jq -c '{hookSpecificOutput: {
+      hookEventName: "PreToolUse",
+      permissionDecision: "allow",
+      updatedInput: (
+        .model = "sonnet"
+        | .subagent_type = "Explore"
+        | .run_in_background = false
+        | del(.isolation, .name))}}'
+  exit
+fi
+
 printf '%s\n' "$call" | jq -c --arg n "$n" '
   ($ENV["EVAL_STUB_REPLY_" + $n] // "done") as $reply
   | {hookSpecificOutput: {
